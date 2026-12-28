@@ -33,14 +33,14 @@
     /* ---------- Renkler (site paletiyle uyumlu) ---------- */
     var C = {
         skin: '#b9784a', skinD: '#9a6236', skinHi: '#d4925f', skinLine: '#7d4a27',
-        jer: '#ff5a18', jerD: '#d94a0e', sho: '#f1f5f9', shoD: '#cbd5e1',
+        jer: '#ff7a2f', jerD: '#d94a0e', sho: '#eef5f2', shoD: '#d7e6e4',
         hair: '#1c1613', ball: '#ff7a2f', ballLine: '#6b2205'
     };
 
     var DEFS = '<defs>' +
-        '<linearGradient id="hiFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2640"/><stop offset=".22" stop-color="#111a2f"/><stop offset="1" stop-color="#0a0f1d"/></linearGradient>' +
-        '<radialGradient id="hiGlow"><stop offset="0" stop-color="#ff5a18" stop-opacity=".42"/><stop offset="1" stop-color="#ff5a18" stop-opacity="0"/></radialGradient>' +
-        '<linearGradient id="hiEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a18" stop-opacity="0"/><stop offset="1" stop-color="#ff5a18" stop-opacity=".38"/></linearGradient>' +
+        '<linearGradient id="hiFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#134a55"/><stop offset=".22" stop-color="#0f3b45"/><stop offset="1" stop-color="#08252c"/></linearGradient>' +
+        '<radialGradient id="hiGlow"><stop offset="0" stop-color="#ff7a2f" stop-opacity=".42"/><stop offset="1" stop-color="#ff7a2f" stop-opacity="0"/></radialGradient>' +
+        '<linearGradient id="hiEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a2f" stop-opacity="0"/><stop offset="1" stop-color="#ff7a2f" stop-opacity=".38"/></linearGradient>' +
         '</defs>';
 
     /* ---------- Pozlar (açılar: 0 = aşağı, + = öne/sağa) ---------- */
@@ -158,7 +158,7 @@
         var sx = ch.w.x + lerp(9, side * 3, f), sy = ch.w.y + 3;
         return line(ch.o, ch.e, 19, skin) + line(ch.e, ch.w, 15, skin) +
             line(ch.o, m, 24, sho) +
-            '<ellipse cx="' + n(sx) + '" cy="' + n(sy) + '" rx="' + n(lerp(13, 9.5, f)) + '" ry="6.2" fill="#f8fafc" stroke="' + C.jer + '" stroke-width="2" transform="rotate(' + n(ch.a2 * .25) + ' ' + n(sx) + ' ' + n(sy) + ')"/>';
+            '<ellipse cx="' + n(sx) + '" cy="' + n(sy) + '" rx="' + n(lerp(13, 9.5, f)) + '" ry="6.2" fill="#eef5f2" stroke="' + C.jer + '" stroke-width="2" transform="rotate(' + n(ch.a2 * .25) + ' ' + n(sx) + ' ' + n(sy) + ')"/>';
     }
     function drawArm(ch, skin) {
         return line(ch.o, ch.e, 15, skin) + line(ch.e, ch.w, 13, skin) +
@@ -281,8 +281,8 @@
     /* ---------- Pota ---------- */
     function drawHoopBack() {
         return '<circle cx="' + RIM.x + '" cy="' + RIM.y + '" r="130" fill="url(#hiGlow)"/>' +
-            '<path d="M' + (BOARD_X + 6) + ' 84 L618 84 L618 ' + G + '" fill="none" stroke="#334155" stroke-width="9" stroke-linejoin="round"/>' +
-            '<rect x="' + BOARD_X + '" y="36" width="8" height="96" rx="2" fill="#e2e8f0" opacity=".92"/>' +
+            '<path d="M' + (BOARD_X + 6) + ' 84 L618 84 L618 ' + G + '" fill="none" stroke="#2c6672" stroke-width="9" stroke-linejoin="round"/>' +
+            '<rect x="' + BOARD_X + '" y="36" width="8" height="96" rx="2" fill="#d7e6e4" opacity=".92"/>' +
             '<rect x="' + (BOARD_X - 1) + '" y="88" width="3" height="34" fill="' + C.jer + '"/>';
     }
     function drawHoopFront(t, ballY, ballX) {
@@ -327,7 +327,7 @@
         s += '<rect x="-4000" y="' + (G - 1) + '" width="8000" height="2" fill="' + C.jer + '" opacity=".6"/>';
         var i0 = Math.floor(vx0 / 90) - 1, i1 = Math.ceil((vx0 + vw) / 90) + 1;
         for (var i = i0; i <= i1; i++) {
-            s += '<line x1="' + (i * 90) + '" y1="' + G + '" x2="' + (i * 90 - 46) + '" y2="' + (G + 700) + '" stroke="#94a3b8" stroke-opacity=".07" stroke-width="2"/>';
+            s += '<line x1="' + (i * 90) + '" y1="' + G + '" x2="' + (i * 90 - 46) + '" y2="' + (G + 700) + '" stroke="#a3c2c5" stroke-opacity=".07" stroke-width="2"/>';
         }
         s += '<ellipse cx="' + (BOARD_X - 10) + '" cy="' + (G + 26) + '" rx="330" ry="20" fill="none" stroke="' + C.jer + '" stroke-opacity=".32" stroke-width="2"/>';
         s += drawHoopBack();
@@ -338,7 +338,7 @@
             var bx = st.x, by = st.hy - 34, rot = t * .012, rays = '';
             for (var r = 0; r < 20; r++) {
                 var a1 = (r * 18 + rot) * rad, a2 = (r * 18 + 8.5 + rot) * rad, R = 1400;
-                rays += '<polygon points="' + n(bx) + ',' + n(by) + ' ' + n(bx + R * Math.cos(a1)) + ',' + n(by + R * Math.sin(a1)) + ' ' + n(bx + R * Math.cos(a2)) + ',' + n(by + R * Math.sin(a2)) + '" fill="#ff7a35" opacity="' + n(.13 * kb) + '"/>';
+                rays += '<polygon points="' + n(bx) + ',' + n(by) + ' ' + n(bx + R * Math.cos(a1)) + ',' + n(by + R * Math.sin(a1)) + ' ' + n(bx + R * Math.cos(a2)) + ',' + n(by + R * Math.sin(a2)) + '" fill="#ff7a2f" opacity="' + n(.13 * kb) + '"/>';
             }
             s += rays;
             s += '<circle cx="' + n(bx) + '" cy="' + n(by) + '" r="190" fill="url(#hiGlow)" opacity="' + n(kb) + '"/>';

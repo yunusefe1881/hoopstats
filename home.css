@@ -17,7 +17,7 @@
 .atla { position: fixed; left: 12px; top: -60px; z-index: 2000; padding: 12px 18px; background: var(--cizgi); color: var(--saha-koyu); font-weight: 700; border-radius: 0 0 8px 8px; }
 .atla:focus { top: 0; }
 #icerik:focus { outline: none; }
-body[data-gorunum="home"] { background: var(--saha); }
+body { background: var(--saha); }
 
 /* ---------- üst menü ---------- */
 header.ust { gap: 20px; height: 64px; padding: 0 max(4%, 16px); background: var(--saha-koyu); border-bottom: 1px solid var(--hat); backdrop-filter: none; -webkit-backdrop-filter: none; }
@@ -147,9 +147,9 @@ header.ust::after { display: none; }
 /* ---------- seçili saatin maçları ---------- */
 #homeHub { background: var(--saha); }
 .hm [hidden] { display: none; }
-body[data-gorunum="home"] footer p { color: var(--soluk) !important; } /* satır içi soluk griyi ezer */
-body[data-gorunum="home"] footer::before { display: none; }
-body[data-gorunum="home"] footer { background: var(--saha-koyu); }
+footer p { color: var(--soluk) !important; } /* satır içi soluk griyi ezer */
+footer::before { display: none; }
+footer { background: var(--saha-koyu); }
 .hm section.hm-saat { padding: 30px 0 clamp(56px, 7vw, 96px); border-top: 2.5px solid rgba(238,245,242,.5); }
 .hm-saat-ust { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
 .hm .hm-saat-ust h2 { font-size: clamp(1.35rem, 2.4vw, 1.9rem); font-variant-numeric: tabular-nums; }

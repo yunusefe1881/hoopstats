@@ -90,9 +90,9 @@
 
     function getKatRenk(kat) {
         var p = parseKat(kat);
-        if (p.cinsiyet === 'Kiz') return '#ec4899';
-        var yr = {'U10':'#6366f1','U11':'#f59e0b','U12':'#10b981','U14':'#ef4444','U16':'#ff4d05','U18':'#3b82f6'};
-        return yr[p.yas] || '#94a3b8';
+        if (p.cinsiyet === 'Kiz') return '#e6b978';
+        var yr = {'U10':'#ff7a2f','U11':'#ff7a2f','U12':'#ff7a2f','U14':'#ff7a2f','U16':'#ff7a2f','U18':'#ff7a2f'};
+        return yr[p.yas] || '#a3c2c5';
     }
 
     // ---- KATEGORİ SEÇİCİ ----
@@ -109,15 +109,15 @@
             '.yas-kart:hover{transform:translateY(-3px);}' +
             '.yas-kart.aktif{transform:translateY(-3px);}' +
             '.yas-kart .yk-yas{font-size:1.25rem;font-weight:900;letter-spacing:-0.5px;}' +
-            '.yas-kart .yk-sayi{font-size:0.7rem;font-weight:600;opacity:0.7;}' +
+            '.yas-kart .yk-sayi{font-size:0.7rem;font-weight:600;}' +
             // ADIM 2: cinsiyet + lig seçimi (aşağı kayar panel)
-            '.lig-panel{display:none;background:#111827;border:1px solid #1e293b;border-radius:16px;padding:24px 28px;margin-bottom:28px;animation:slideDown 0.22s ease;}' +
+            '.lig-panel{display:none;background:#0b2e36;border:1px solid #134a55;border-radius:16px;padding:24px 28px;margin-bottom:28px;animation:slideDown 0.22s ease;}' +
             '.lig-panel.ac{display:block;}' +
             '@keyframes slideDown{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:translateY(0);}}' +
             '.lig-panel-ust{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}' +
-            '.lig-panel-baslik{font-size:1rem;font-weight:800;color:#f1f5f9;}' +
-            '.lig-kapat{background:none;border:none;color:#475569;font-size:1.1rem;cursor:pointer;padding:4px 8px;border-radius:8px;}' +
-            '.lig-kapat:hover{color:#94a3b8;background:#1e293b;}' +
+            '.lig-panel-baslik{font-size:1rem;font-weight:800;color:#eef5f2;}' +
+            '.lig-kapat{background:none;border:none;color:#a3c2c5;font-size:1.1rem;cursor:pointer;padding:4px 8px;border-radius:8px;}' +
+            '.lig-kapat:hover{color:#a3c2c5;background:#134a55;}' +
             '.cins-blok{margin-bottom:16px;}' +
             '.cins-blok:last-child{margin-bottom:0;}' +
             '.cins-etiket{font-size:0.7rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px;}' +
@@ -126,20 +126,20 @@
             '.lig-btn:hover{transform:translateY(-2px);}' +
             '.lig-btn.aktif{transform:translateY(-2px);}' +
             '.lig-btn .lb-kod{font-size:0.9rem;font-weight:800;}' +
-            '.lig-btn .lb-lig{font-size:0.72rem;font-weight:500;opacity:0.75;}' +
+            '.lig-btn .lb-lig{font-size:0.72rem;font-weight:500;}' +
             '.lig-btn .lb-n{font-size:0.68rem;font-weight:700;padding:2px 7px;border-radius:20px;border:1px solid;margin-left:4px;}' +
             // Tüm maçlar
-            '.tum-btn{display:block;width:100%;padding:11px;border-radius:50px;background:transparent;border:1.5px solid #334155;color:#64748b;font-family:Inter,sans-serif;font-size:0.88rem;font-weight:600;cursor:pointer;transition:all 0.2s;text-align:center;margin-bottom:20px;}' +
-            '.tum-btn:hover{border-color:#94a3b8;color:#94a3b8;}' +
-            '.tum-btn.aktif{background:#ff4d05;border-color:#ff4d05;color:#fff;}' +
+            '.tum-btn{display:block;width:100%;padding:11px;border-radius:50px;background:transparent;border:1.5px solid #2c6672;color:#a3c2c5;font-family:Inter,sans-serif;font-size:0.88rem;font-weight:600;cursor:pointer;transition:all 0.2s;text-align:center;margin-bottom:20px;}' +
+            '.tum-btn:hover{border-color:#a3c2c5;color:#a3c2c5;}' +
+            '.tum-btn.aktif{background:#ff7a2f;border-color:#ff7a2f;color:#1f0e04;}' +
             // TARİH FİLTRESİ (takvim)
             '.tarih-filtre{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:18px;}' +
-            '.tf-lbl{font-size:0.82rem;font-weight:700;color:#94a3b8;display:flex;align-items:center;gap:6px;}' +
-            '.tf-input{background:#1e293b;border:1.5px solid #334155;border-radius:50px;color:#f1f5f9;font-family:Inter,sans-serif;font-size:0.88rem;font-weight:600;padding:9px 16px;outline:none;cursor:pointer;transition:border-color 0.2s,box-shadow 0.2s;color-scheme:dark;}' +
-            '.tf-input:focus{border-color:#ff4d05;box-shadow:0 0 0 3px rgba(255,77,5,0.15);}' +
-            '.tf-input.aktif{border-color:#ff4d05;color:#ffb98f;}' +
-            '.tf-temizle{background:transparent;border:1.5px solid #334155;color:#94a3b8;font-family:Inter,sans-serif;font-size:0.8rem;font-weight:600;padding:8px 14px;border-radius:50px;cursor:pointer;transition:all 0.18s;}' +
-            '.tf-temizle:hover{border-color:#ff4d05;color:#fff;}';
+            '.tf-lbl{font-size:0.82rem;font-weight:700;color:#a3c2c5;display:flex;align-items:center;gap:6px;}' +
+            '.tf-input{background:#134a55;border:1.5px solid #2c6672;border-radius:50px;color:#eef5f2;font-family:Inter,sans-serif;font-size:0.88rem;font-weight:600;padding:9px 16px;outline:none;cursor:pointer;transition:border-color 0.2s,box-shadow 0.2s;color-scheme:dark;}' +
+            '.tf-input:focus{border-color:#ff7a2f;box-shadow:0 0 0 3px rgba(255, 122, 47,0.15);}' +
+            '.tf-input.aktif{border-color:#ff7a2f;color:#ffc49b;}' +
+            '.tf-temizle{background:transparent;border:1.5px solid #2c6672;color:#a3c2c5;font-family:Inter,sans-serif;font-size:0.8rem;font-weight:600;padding:8px 14px;border-radius:50px;cursor:pointer;transition:all 0.18s;}' +
+            '.tf-temizle:hover{border-color:#ff7a2f;color:#fff;}';
         document.head.appendChild(s);
     }
 
@@ -212,8 +212,8 @@
     }
 
     function getYasRenk(yas) {
-        var yr = {'U10':'#6366f1','U11':'#f59e0b','U12':'#10b981','U14':'#ef4444','U16':'#ff4d05','U18':'#3b82f6'};
-        return yr[yas] || '#94a3b8';
+        var yr = {'U10':'#ff7a2f','U11':'#ff7a2f','U12':'#ff7a2f','U14':'#ff7a2f','U16':'#ff7a2f','U18':'#ff7a2f'};
+        return yr[yas] || '#a3c2c5';
     }
 
     // Tarih (takvim) filtresini görsel olarak sıfırla
@@ -336,8 +336,8 @@
 
         // Erkek + Kız blokları
         [
-            { label: '♂ Erkek', renk: '#60a5fa', katlar: erkekler },
-            { label: '♀ Kız',   renk: '#f472b6', katlar: kizlar   }
+            { label: '♂ Erkek', renk: '#8fd0da', katlar: erkekler },
+            { label: '♀ Kız',   renk: '#e6b978', katlar: kizlar   }
         ].forEach(function(grup){
             if (!grup.katlar.length) return;
             var blok = document.createElement('div');
@@ -386,7 +386,7 @@
         document.querySelectorAll('.lig-btn').forEach(function(b){
             var kr = b.id.replace('ligbtn_','');
             var p2 = parseKat(kr);
-            var cr = p2.cinsiyet === 'Kiz' ? '#f472b6' : '#60a5fa';
+            var cr = p2.cinsiyet === 'Kiz' ? '#e6b978' : '#8fd0da';
             b.style.background = 'transparent';
             b.style.color = cr;
             b.style.borderColor = cr + '55';
@@ -484,44 +484,44 @@
             var st = document.createElement('style');
             st.id = 'macStyle';
             st.textContent =
-                '.mg-blok{margin-bottom:8px;border-radius:16px;overflow:hidden;border:1px solid #1a2540;}' +
+                '.mg-blok{margin-bottom:8px;border-radius:16px;overflow:hidden;border:1px solid #1d5560;}' +
                 '.mg-blok:hover{box-shadow:0 4px 20px rgba(0,0,0,0.4);}' +
-                '.mg-hdr{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;cursor:pointer;user-select:none;background:#1e293b;}' +
-                '.mg-hdr:hover{background:#243044;}' +
+                '.mg-hdr{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;cursor:pointer;user-select:none;background:#134a55;}' +
+                '.mg-hdr:hover{background:#1a5a67;}' +
                 '.mg-sol{display:flex;align-items:center;gap:14px;}' +
                 '.mg-bar{width:3px;border-radius:2px;height:36px;flex-shrink:0;}' +
-                '.mg-tarih{font-size:1rem;font-weight:800;color:#f1f5f9;}' +
-                '.mg-sayi{font-size:0.75rem;color:#64748b;margin-top:3px;}' +
-                '.mg-chev{font-size:0.85rem;color:#475569;transition:transform 0.22s;display:inline-block;}' +
+                '.mg-tarih{font-size:1rem;font-weight:800;color:#eef5f2;}' +
+                '.mg-sayi{font-size:0.75rem;color:#a3c2c5;margin-top:3px;}' +
+                '.mg-chev{font-size:0.85rem;color:#a3c2c5;transition:transform 0.22s;display:inline-block;}' +
                 '.mg-chev.ac{transform:rotate(180deg);}' +
-                '.mg-body{display:none;background:#0c1221;}' +
+                '.mg-body{display:none;background:#0b2e36;}' +
                 '.mg-body.ac{display:block;}' +
-                '.ms{display:flex;align-items:stretch;border-bottom:1px solid #0d1826;min-height:76px;transition:background 0.15s;}' +
+                '.ms{display:flex;align-items:stretch;border-bottom:1px solid #1d5560;min-height:76px;transition:background 0.15s;}' +
                 '.ms:last-child{border-bottom:none;}' +
                 '.ms:hover{background:rgba(255,255,255,0.03);}' +
-                '.ms-saat{flex:0 0 110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-right:1px solid #0d1826;padding:0 12px;}' +
+                '.ms-saat{flex:0 0 110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-right:1px solid #1d5560;padding:0 12px;}' +
                 '.ms-saat-val{font-size:1.05rem;font-weight:900;letter-spacing:0.5px;}' +
                 '.ms-saat-ico{font-size:0.7rem;opacity:0.4;}' +
                 '.ms-orta{flex:1;display:flex;align-items:center;gap:0;min-width:0;}' +
                 '.ms-takim{flex:1;display:flex;align-items:center;gap:9px;min-width:0;padding:0 20px;}' +
                 '.ms-takim-a{justify-content:flex-end;}' +
                 '.ms-takim-b{justify-content:flex-start;}' +
-                '.ms-takim-isim{font-size:1rem;font-weight:700;color:#e2e8f0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}' +
+                '.ms-takim-isim{font-size:1rem;font-weight:700;color:#d7e6e4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}' +
                 '.ms-vs{flex:0 0 52px;display:flex;align-items:center;justify-content:center;}' +
-                '.ms-vs-ic{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#0a1628;border:1.5px solid #1e3050;font-size:0.65rem;font-weight:900;color:#2d4060;letter-spacing:1px;}' +
-                '.ms-meta{flex:0 0 230px;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:7px;padding:14px 24px 14px 14px;border-left:1px solid #0d1826;}' +
+                '.ms-vs-ic{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#0b2e36;border:1.5px solid #134a55;font-size:0.65rem;font-weight:900;color:#a3c2c5;letter-spacing:1px;}' +
+                '.ms-meta{flex:0 0 230px;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:7px;padding:14px 24px 14px 14px;border-left:1px solid #1d5560;}' +
                 '.ms-rozet{font-size:0.74rem;font-weight:800;padding:4px 14px;border-radius:20px;white-space:nowrap;}' +
-                '.ms-salon{display:block;font-size:0.72rem;color:#5b738f;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:210px;cursor:pointer;text-decoration:none;transition:color 0.15s;}' +
-                '.ms-salon:hover{color:#ff7849;text-decoration:underline;}' +
+                '.ms-salon{display:block;font-size:0.72rem;color:#a3c2c5;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:210px;cursor:pointer;text-decoration:none;transition:color 0.15s;}' +
+                '.ms-salon:hover{color:#ff7a2f;text-decoration:underline;}' +
                 '.ms-salon::before{content:"📍 ";font-size:0.65rem;}' +
-                '.ms-grup{font-size:0.68rem;font-weight:700;padding:2px 10px;border-radius:8px;background:#0f1929;color:#475569;border:1px solid #1e293b;}' +
-                '.mg-bugun{border-color:#ff5a18;box-shadow:0 0 0 1px #ff5a1855,0 6px 24px -8px #ff5a1855;}' +
-                '.mg-bugun .mg-hdr{background:linear-gradient(90deg,#2a1810,#1e293b);}' +
-                '.mg-bugun-rozet{display:inline-block;margin-left:8px;font-size:0.62rem;font-weight:900;letter-spacing:0.5px;color:#fff;background:#ff5a18;padding:2px 8px;border-radius:6px;vertical-align:middle;}' +
+                '.ms-grup{font-size:0.68rem;font-weight:700;padding:2px 10px;border-radius:8px;background:#0b2e36;color:#a3c2c5;border:1px solid #134a55;}' +
+                '.mg-bugun{border-color:#ff7a2f;box-shadow:0 0 0 1px #ff5a1855,0 6px 24px -8px #ff5a1855;}' +
+                '.mg-bugun .mg-hdr{background:linear-gradient(90deg,#134a55,#134a55);}' +
+                '.mg-bugun-rozet{display:inline-block;margin-left:8px;font-size:0.62rem;font-weight:900;letter-spacing:0.5px;color:#1f0e04;background:#ff7a2f;padding:2px 8px;border-radius:6px;vertical-align:middle;}' +
                 // tarihi gecmis (oynanmis) gunler soluk gosterilir
                 '.mg-gecmis{opacity:0.5;transition:opacity 0.18s;}' +
                 '.mg-gecmis:hover{opacity:0.9;}' +
-                '.mg-gecmis-rozet{display:inline-block;margin-left:8px;font-size:0.62rem;font-weight:800;letter-spacing:0.5px;color:#94a3b8;background:#1e293b;border:1px solid #334155;padding:2px 8px;border-radius:6px;vertical-align:middle;}' +
+                '.mg-gecmis-rozet{display:inline-block;margin-left:8px;font-size:0.62rem;font-weight:800;letter-spacing:0.5px;color:#a3c2c5;background:#134a55;border:1px solid #2c6672;padding:2px 8px;border-radius:6px;vertical-align:middle;}' +
                 // MOBIL: dikey kart — ust satir saat+rozet, orta tam genislik "A vs B", alt satir saha
                 '@media(max-width:768px){' +
                 '.ms{flex-direction:column;align-items:stretch;gap:10px;padding:13px 15px;min-height:0;}' +
@@ -533,7 +533,7 @@
                 '.ms-takim-isim{font-size:0.9rem;white-space:normal;}' +
                 '.ms-vs{flex:0 0 42px;}' +
                 '.ms-vs-ic{width:30px;height:30px;font-size:0.55rem;}' +
-                '.ms-meta{display:flex!important;flex:none;width:100%;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px;border-left:none;border-top:1px solid #0d1826;padding:10px 0 0;}' +
+                '.ms-meta{display:flex!important;flex:none;width:100%;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px;border-left:none;border-top:1px solid #1d5560;padding:10px 0 0;}' +
                 '.ms-rozet{display:inline-flex;font-size:0.7rem;padding:3px 11px;}' +
                 '.ms-grup{display:inline-flex;}' +
                 '.ms-salon{max-width:none;text-align:left;font-size:0.8rem;}' +
@@ -553,7 +553,7 @@
         tarihler.forEach(function(t, idx){
             var maclar = gruplar[t].sort(function(a,b){ return a.saat.localeCompare(b.saat); });
             var ilk  = maclar[0];
-            var renk = kat ? getKatRenk(kat) : '#ff4d05';
+            var renk = kat ? getKatRenk(kat) : '#ff7a2f';
             var isBugun = (t === bugun);
             var isGecmis = (t < bugun);
             var bid  = 'mg_' + t.replace(/-/g,'');
@@ -633,7 +633,7 @@
                 var ml = document.getElementById('macListesi');
                 if (ml) {
                     ml.style.display = 'block';
-                    ml.innerHTML = '<p style="text-align:center;color:#f87171;padding:40px;">Maclar su an yuklenemedi. Lutfen daha sonra tekrar deneyin.</p>';
+                    ml.innerHTML = '<p style="text-align:center;color:#f58a8a;padding:40px;">Maclar su an yuklenemedi. Lutfen daha sonra tekrar deneyin.</p>';
                 }
             });
     }
@@ -666,82 +666,82 @@
         var s = document.createElement('style');
         s.id = 'puanSt';
         s.textContent =
-            '.puan-lig-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:50px;border:1.5px solid #334155;background:transparent;color:#94a3b8;font-family:Inter,sans-serif;font-size:0.9rem;font-weight:600;cursor:pointer;transition:all 0.18s;}' +
-            '.puan-lig-btn:hover{border-color:#ff4d05;color:#f1f5f9;transform:translateY(-2px);}' +
-            '.puan-lig-btn.aktif{background:#ff4d05;border-color:#ff4d05;color:#fff;box-shadow:0 6px 18px -6px rgba(255,77,5,0.6);}' +
+            '.puan-lig-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:50px;border:1.5px solid #2c6672;background:transparent;color:#a3c2c5;font-family:Inter,sans-serif;font-size:0.9rem;font-weight:600;cursor:pointer;transition:all 0.18s;}' +
+            '.puan-lig-btn:hover{border-color:#ff7a2f;color:#eef5f2;transform:translateY(-2px);}' +
+            '.puan-lig-btn.aktif{background:#ff7a2f;border-color:#ff7a2f;color:#1f0e04;box-shadow:0 6px 18px -6px rgba(255, 122, 47,0.6);}' +
             /* ---- arama ---- */
-            '.puan-arama{width:100%;padding:15px 48px 15px 50px;background:#1e293b;border:1.5px solid #334155;border-radius:50px;color:#f1f5f9;font-size:0.95rem;font-family:Inter,sans-serif;outline:none;transition:border-color 0.2s,box-shadow 0.2s;}' +
-            '.puan-arama:focus{border-color:#ff4d05;box-shadow:0 0 0 3px rgba(255,77,5,0.15);}' +
-            '.puan-arama::placeholder{color:#64748b;}' +
-            '.puan-arama-sil{display:none;position:absolute;right:16px;top:50%;transform:translateY(-50%);background:none;border:none;color:#64748b;font-size:1.1rem;cursor:pointer;line-height:1;padding:6px;border-radius:50%;transition:color 0.2s;}' +
-            '.puan-arama-sil:hover{color:#ff4d05;}' +
+            '.puan-arama{width:100%;padding:15px 48px 15px 50px;background:#134a55;border:1.5px solid #2c6672;border-radius:50px;color:#eef5f2;font-size:0.95rem;font-family:Inter,sans-serif;outline:none;transition:border-color 0.2s,box-shadow 0.2s;}' +
+            '.puan-arama:focus{border-color:#ff7a2f;box-shadow:0 0 0 3px rgba(255, 122, 47,0.15);}' +
+            '.puan-arama::placeholder{color:#a3c2c5;}' +
+            '.puan-arama-sil{display:none;position:absolute;right:16px;top:50%;transform:translateY(-50%);background:none;border:none;color:#a3c2c5;font-size:1.1rem;cursor:pointer;line-height:1;padding:6px;border-radius:50%;transition:color 0.2s;}' +
+            '.puan-arama-sil:hover{color:#ff7a2f;}' +
             /* ---- breadcrumb (arama sonucu) ---- */
-            '.puan-bread{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:0.8rem;font-weight:700;color:#94a3b8;margin-bottom:14px;}' +
-            '.puan-bread .pb-lig{color:#ffb98f;background:rgba(255,77,5,0.12);border:1px solid rgba(255,77,5,0.3);padding:3px 11px;border-radius:50px;}' +
-            '.puan-bread .pb-sep{color:#475569;}' +
-            '.puan-arama-bos{text-align:center;padding:48px 20px;color:#64748b;}' +
+            '.puan-bread{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:0.8rem;font-weight:700;color:#a3c2c5;margin-bottom:14px;}' +
+            '.puan-bread .pb-lig{color:#ffc49b;background:rgba(255, 122, 47,0.12);border:1px solid rgba(255, 122, 47,0.3);padding:3px 11px;border-radius:50px;}' +
+            '.puan-bread .pb-sep{color:#a3c2c5;}' +
+            '.puan-arama-bos{text-align:center;padding:48px 20px;color:#a3c2c5;}' +
             '.puan-arama-bos .pab-ico{font-size:2.6rem;margin-bottom:12px;}' +
-            '.puan-arama-bos b{display:block;color:#94a3b8;font-size:1rem;margin-bottom:5px;}' +
+            '.puan-arama-bos b{display:block;color:#a3c2c5;font-size:1rem;margin-bottom:5px;}' +
             /* ---- akordeon ---- */
-            '.puan-tier-lbl{font-size:0.72rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#ff8a45;margin:22px 4px 12px;display:flex;align-items:center;gap:9px;}' +
-            '.puan-tier-lbl::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,138,69,0.35),transparent);}' +
+            '.puan-tier-lbl{font-size:0.72rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#ff9457;margin:22px 4px 12px;display:flex;align-items:center;gap:9px;}' +
+            '.puan-tier-lbl::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255, 122, 47,0.35),transparent);}' +
             '.puan-tier-lbl:first-child{margin-top:0;}' +
             '.puan-kont-lbl{font-size:0.68rem;font-weight:800;letter-spacing:0.9px;text-transform:uppercase;margin:14px 4px 7px;display:flex;align-items:center;gap:8px;}' +
             '.puan-kont-lbl::after{content:"";flex:1;height:1px;}' +
             '.puan-kont-lbl:first-child{margin-top:0;}' +
-            '.puan-kont-asya{color:#60a5fa;}' +
-            '.puan-kont-asya::after{background:linear-gradient(90deg,rgba(96,165,250,0.4),transparent);}' +
-            '.puan-kont-avrupa{color:#34d399;}' +
-            '.puan-kont-avrupa::after{background:linear-gradient(90deg,rgba(52,211,153,0.4),transparent);}' +
-            '.pa-blok{margin-bottom:9px;border-radius:14px;overflow:hidden;border:1px solid #1e293b;background:#0f172a;}' +
-            '.pa-hdr{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;cursor:pointer;user-select:none;background:#161f33;transition:background 0.15s;}' +
-            '.pa-hdr:hover{background:#1c2740;}' +
+            '.puan-kont-asya{color:#8fd0da;}' +
+            '.puan-kont-asya::after{background:linear-gradient(90deg,rgba(143, 208, 218,0.4),transparent);}' +
+            '.puan-kont-avrupa{color:#7ddba3;}' +
+            '.puan-kont-avrupa::after{background:linear-gradient(90deg,rgba(125, 219, 163,0.4),transparent);}' +
+            '.pa-blok{margin-bottom:9px;border-radius:14px;overflow:hidden;border:1px solid #134a55;background:#0b2e36;}' +
+            '.pa-hdr{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;cursor:pointer;user-select:none;background:#134a55;transition:background 0.15s;}' +
+            '.pa-hdr:hover{background:#134a55;}' +
             '.pa-hsol{display:flex;align-items:center;gap:13px;min-width:0;}' +
-            '.pa-bar{width:3px;border-radius:2px;height:34px;flex-shrink:0;background:#ff4d05;}' +
-            '.pa-ad{font-size:0.95rem;font-weight:800;color:#f1f5f9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}' +
-            '.pa-alt{font-size:0.74rem;color:#64748b;margin-top:2px;}' +
-            '.pa-chev{font-size:0.8rem;color:#475569;transition:transform 0.22s;flex-shrink:0;margin-left:10px;}' +
+            '.pa-bar{width:3px;border-radius:2px;height:34px;flex-shrink:0;background:#ff7a2f;}' +
+            '.pa-ad{font-size:0.95rem;font-weight:800;color:#eef5f2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}' +
+            '.pa-alt{font-size:0.74rem;color:#a3c2c5;margin-top:2px;}' +
+            '.pa-chev{font-size:0.8rem;color:#a3c2c5;transition:transform 0.22s;flex-shrink:0;margin-left:10px;}' +
             '.pa-chev.ac{transform:rotate(180deg);}' +
-            '.pa-body{display:none;background:#0c1221;overflow-x:auto;padding:6px 14px 12px;}' +
+            '.pa-body{display:none;background:#0b2e36;overflow-x:auto;padding:6px 14px 12px;}' +
             '.pa-body.ac{display:block;}' +
             '.puan-chip-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-bottom:12px;}' +
             '.puan-chip-row:empty{display:none;margin:0;}' +
-            '.puan-chip-lbl{font-size:0.7rem;font-weight:800;letter-spacing:0.6px;text-transform:uppercase;color:#475569;margin-right:3px;}' +
-            '.puan-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:50px;border:1px solid #1e293b;background:#0f172a;color:#94a3b8;font-family:Inter,sans-serif;font-size:0.82rem;font-weight:700;cursor:pointer;transition:all 0.16s;-webkit-tap-highlight-color:transparent;white-space:nowrap;}' +
-            '.puan-chip:hover{border-color:#ff4d05;color:#f1f5f9;}' +
+            '.puan-chip-lbl{font-size:0.7rem;font-weight:800;letter-spacing:0.6px;text-transform:uppercase;color:#a3c2c5;margin-right:3px;}' +
+            '.puan-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:50px;border:1px solid #134a55;background:#0b2e36;color:#a3c2c5;font-family:Inter,sans-serif;font-size:0.82rem;font-weight:700;cursor:pointer;transition:all 0.16s;-webkit-tap-highlight-color:transparent;white-space:nowrap;}' +
+            '.puan-chip:hover{border-color:#ff7a2f;color:#eef5f2;}' +
             '.puan-chip:active{transform:scale(0.95);}' +
-            '.puan-chip.aktif{background:rgba(255,77,5,0.15);border-color:#ff4d05;color:#ffb98f;}' +
-            '.puan-chip .pc-say{font-size:0.68rem;font-weight:600;color:#64748b;background:rgba(148,163,184,0.12);padding:1px 7px;border-radius:50px;}' +
-            '.puan-chip.aktif .pc-say{color:#ffb98f;background:rgba(255,77,5,0.18);}' +
-            '@media(max-width:560px){.puan-chip-row{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;-webkit-overflow-scrolling:touch;padding-bottom:5px;margin-bottom:10px;}.puan-chip-row::-webkit-scrollbar{height:0;}.puan-chip{flex:0 0 auto;}.puan-chip-lbl{position:sticky;left:0;background:linear-gradient(90deg,#0b1120 70%,transparent);padding-right:6px;}}' +
-            '.puan-grup-kart{background:#111827;border:1px solid #1e293b;border-radius:16px;padding:18px 18px 10px;margin-bottom:22px;overflow-x:auto;}' +
-            '.puan-grup-baslik{font-size:0.95rem;font-weight:800;color:#f1f5f9;margin-bottom:14px;display:flex;align-items:center;gap:8px;}' +
-            '.puan-grup-baslik .pg-hafta{font-size:0.7rem;font-weight:600;color:#64748b;margin-left:auto;}' +
+            '.puan-chip.aktif{background:rgba(255, 122, 47,0.15);border-color:#ff7a2f;color:#ffc49b;}' +
+            '.puan-chip .pc-say{font-size:0.68rem;font-weight:600;color:#a3c2c5;background:rgba(163, 194, 197,0.12);padding:1px 7px;border-radius:50px;}' +
+            '.puan-chip.aktif .pc-say{color:#ffc49b;background:rgba(255, 122, 47,0.18);}' +
+            '@media(max-width:560px){.puan-chip-row{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;-webkit-overflow-scrolling:touch;padding-bottom:5px;margin-bottom:10px;}.puan-chip-row::-webkit-scrollbar{height:0;}.puan-chip{flex:0 0 auto;}.puan-chip-lbl{position:sticky;left:0;background:linear-gradient(90deg,#0b2e36 70%,transparent);padding-right:6px;}}' +
+            '.puan-grup-kart{background:#0b2e36;border:1px solid #134a55;border-radius:16px;padding:18px 18px 10px;margin-bottom:22px;overflow-x:auto;}' +
+            '.puan-grup-baslik{font-size:0.95rem;font-weight:800;color:#eef5f2;margin-bottom:14px;display:flex;align-items:center;gap:8px;}' +
+            '.puan-grup-baslik .pg-hafta{font-size:0.7rem;font-weight:600;color:#a3c2c5;margin-left:auto;}' +
             '.puan-tablo{width:100%;border-collapse:collapse;font-family:Inter,sans-serif;min-width:420px;}' +
-            '.puan-tablo th{font-size:0.66rem;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:#64748b;text-align:center;padding:8px 6px;border-bottom:1px solid #1e293b;}' +
+            '.puan-tablo th{font-size:0.66rem;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:#a3c2c5;text-align:center;padding:8px 6px;border-bottom:1px solid #134a55;}' +
             '.puan-tablo th.takim,.puan-tablo td.takim{text-align:left;}' +
-            '.puan-tablo td{font-size:0.86rem;color:#cbd5e1;text-align:center;padding:10px 6px;border-bottom:1px solid #1e293b;}' +
-            '.puan-tablo td.puan{font-weight:800;color:#f1f5f9;}' +
-            '.puan-tablo td.sira{font-weight:800;color:#64748b;width:34px;}' +
-            '.puan-takim{display:flex;align-items:center;gap:10px;font-weight:600;color:#f1f5f9;}' +
-            '.puan-takim img{width:24px;height:24px;object-fit:contain;border-radius:5px;flex-shrink:0;background:#1e293b;}' +
+            '.puan-tablo td{font-size:0.86rem;color:#d7e6e4;text-align:center;padding:10px 6px;border-bottom:1px solid #134a55;}' +
+            '.puan-tablo td.puan{font-weight:800;color:#eef5f2;}' +
+            '.puan-tablo td.sira{font-weight:800;color:#a3c2c5;width:34px;}' +
+            '.puan-takim{display:flex;align-items:center;gap:10px;font-weight:600;color:#eef5f2;}' +
+            '.puan-takim img{width:24px;height:24px;object-fit:contain;border-radius:5px;flex-shrink:0;background:#134a55;}' +
             /* logosuz takimlar icin bas-harf rozeti */
-            '.puan-logo-fb{width:24px;height:24px;border-radius:5px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:800;color:#cbd5e1;background:linear-gradient(135deg,#334155,#1e293b);}' +
+            '.puan-logo-fb{width:24px;height:24px;border-radius:5px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:800;color:#d7e6e4;background:linear-gradient(135deg,#2c6672,#134a55);}' +
             '.puan-takim-link{cursor:pointer;transition:color 0.15s;}' +
-            '.puan-takim-link:hover{color:#ff7849!important;text-decoration:underline;}' +
-            '.puan-tablo tbody tr:hover td{background:rgba(255,77,5,0.05);}' +
+            '.puan-takim-link:hover{color:#ff7a2f!important;text-decoration:underline;}' +
+            '.puan-tablo tbody tr:hover td{background:rgba(255, 122, 47,0.05);}' +
             /* ilk sira renk kodu */
-            '.puan-tablo td.sira.s1{color:#fbbf24;box-shadow:inset 3px 0 #fbbf24;}' +
-            '.puan-tablo td.sira.s2,.puan-tablo td.sira.s3{color:#34d399;box-shadow:inset 3px 0 #34d399;}' +
+            '.puan-tablo td.sira.s1{color:#e6b978;box-shadow:inset 3px 0 #e6b978;}' +
+            '.puan-tablo td.sira.s2,.puan-tablo td.sira.s3{color:#7ddba3;box-shadow:inset 3px 0 #7ddba3;}' +
             /* aranan takim vurgusu */
-            '.puan-tablo tr.vurgu td{background:rgba(255,77,5,0.16)!important;}' +
-            '.puan-tablo tr.vurgu td.takim .puan-takim>span:last-child{color:#ffb98f;}' +
+            '.puan-tablo tr.vurgu td{background:rgba(255, 122, 47,0.16)!important;}' +
+            '.puan-tablo tr.vurgu td.takim .puan-takim>span:last-child{color:#ffc49b;}' +
             // form (son 5 sonuc noktalari)
             '.puan-tablo th.form,.puan-tablo td.form{text-align:center;white-space:nowrap;}' +
             '.puan-form{display:inline-flex;gap:3px;align-items:center;justify-content:center;}' +
             '.pf-dot{width:7px;height:7px;border-radius:50%;display:inline-block;}' +
-            '.pf-w{background:#34d399;}' +
-            '.pf-l{background:#f87171;}' +
+            '.pf-w{background:#7ddba3;}' +
+            '.pf-l{background:#f58a8a;}' +
             '@media(max-width:560px){' +
                 '.puan-tablo .hide-sm{display:none;}' +
                 '.puan-tablo{min-width:0;font-size:0.8rem;}' +
@@ -854,9 +854,9 @@
 
         var KONT_SIRALAMA = ['ASYA', 'AVRUPA', ''];
         var KONT_CFG = {
-            'ASYA':   { cls: 'puan-kont-asya',   lbl: '🌏 Asya Grubu',   bar: '#3b82f6', ico: '🌏' },
-            'AVRUPA': { cls: 'puan-kont-avrupa',  lbl: '🌍 Avrupa Grubu', bar: '#10b981', ico: '🌍' },
-            '':       { cls: '',                  lbl: '',                bar: '#ff4d05', ico: '🏆' }
+            'ASYA':   { cls: 'puan-kont-asya',   lbl: '🌏 Asya Grubu',   bar: '#8fd0da', ico: '🌏' },
+            'AVRUPA': { cls: 'puan-kont-avrupa',  lbl: '🌍 Avrupa Grubu', bar: '#7ddba3', ico: '🌍' },
+            '':       { cls: '',                  lbl: '',                bar: '#ff7a2f', ico: '🏆' }
         };
 
         tiers.forEach(function (t) {
@@ -1074,8 +1074,8 @@
         var s = document.createElement('style');
         s.id = 'takimLogoStil';
         s.textContent =
-            '.takim-logo-mini{width:20px;height:20px;border-radius:5px;object-fit:contain;flex-shrink:0;background:#0f172a;vertical-align:middle;}' +
-            '.takim-logo-mini-fb{width:20px;height:20px;border-radius:5px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;font-size:0.6rem;font-weight:800;color:#cbd5e1;background:linear-gradient(135deg,#334155,#1e293b);vertical-align:middle;}' +
+            '.takim-logo-mini{width:20px;height:20px;border-radius:5px;object-fit:contain;flex-shrink:0;background:#0b2e36;vertical-align:middle;}' +
+            '.takim-logo-mini-fb{width:20px;height:20px;border-radius:5px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;font-size:0.6rem;font-weight:800;color:#d7e6e4;background:linear-gradient(135deg,#2c6672,#134a55);vertical-align:middle;}' +
             '@media(max-width:560px){.takim-logo-mini,.takim-logo-mini-fb{width:16px;height:16px;}}';
         document.head.appendChild(s);
     }
@@ -1085,37 +1085,37 @@
         var s = document.createElement('style');
         s.id = 'takimSt';
         s.textContent =
-            '.tp-geri{background:rgba(148,163,184,0.1);border:1px solid #334155;color:#cbd5e1;font-family:Inter,sans-serif;font-size:0.85rem;font-weight:600;padding:8px 16px;border-radius:50px;cursor:pointer;margin-bottom:20px;transition:all 0.18s;}' +
-            '.tp-geri:hover{border-color:#ff4d05;color:#fff;}' +
-            '.tp-head{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,#1e293b,#141d31);border:1px solid #334155;border-radius:20px;padding:22px 24px;max-width:760px;margin:0 auto 22px;}' +
-            '.tp-logo{width:64px;height:64px;border-radius:16px;flex-shrink:0;object-fit:contain;background:#0f172a;border:1px solid #1e293b;}' +
-            '.tp-logo-fb{width:64px;height:64px;border-radius:16px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.7rem;font-weight:800;color:#cbd5e1;background:linear-gradient(135deg,#334155,#1e293b);}' +
+            '.tp-geri{background:rgba(163, 194, 197,0.1);border:1px solid #2c6672;color:#d7e6e4;font-family:Inter,sans-serif;font-size:0.85rem;font-weight:600;padding:8px 16px;border-radius:50px;cursor:pointer;margin-bottom:20px;transition:all 0.18s;}' +
+            '.tp-geri:hover{border-color:#ff7a2f;color:#fff;}' +
+            '.tp-head{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,#134a55,#0b2e36);border:1px solid #2c6672;border-radius:20px;padding:22px 24px;max-width:760px;margin:0 auto 22px;}' +
+            '.tp-logo{width:64px;height:64px;border-radius:16px;flex-shrink:0;object-fit:contain;background:#0b2e36;border:1px solid #134a55;}' +
+            '.tp-logo-fb{width:64px;height:64px;border-radius:16px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.7rem;font-weight:800;color:#d7e6e4;background:linear-gradient(135deg,#2c6672,#134a55);}' +
             '.tp-ad{font-family:"Space Grotesk",Inter,sans-serif;font-size:1.5rem;font-weight:800;color:#fff;line-height:1.15;min-width:0;word-break:break-word;}' +
-            '.tp-alt{font-size:0.82rem;color:#94a3b8;margin-top:4px;}' +
+            '.tp-alt{font-size:0.82rem;color:#a3c2c5;margin-top:4px;}' +
             '.tp-sec{max-width:760px;margin:0 auto 14px;}' +
-            '.tp-sec-lbl{font-size:0.72rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#ff8a45;margin:24px auto 12px;max-width:760px;display:flex;align-items:center;gap:9px;}' +
-            '.tp-sec-lbl::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,138,69,0.35),transparent);}' +
-            '.tp-bos{text-align:center;color:#64748b;padding:24px;font-size:0.9rem;background:#0f172a;border:1px solid #1e293b;border-radius:13px;}' +
-            '.tp-mac{display:flex;align-items:center;gap:12px;background:#0f172a;border:1px solid #1e293b;border-radius:13px;padding:12px 14px;margin-bottom:8px;}' +
+            '.tp-sec-lbl{font-size:0.72rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#ff9457;margin:24px auto 12px;max-width:760px;display:flex;align-items:center;gap:9px;}' +
+            '.tp-sec-lbl::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255, 122, 47,0.35),transparent);}' +
+            '.tp-bos{text-align:center;color:#a3c2c5;padding:24px;font-size:0.9rem;background:#0b2e36;border:1px solid #134a55;border-radius:13px;}' +
+            '.tp-mac{display:flex;align-items:center;gap:12px;background:#0b2e36;border:1px solid #134a55;border-radius:13px;padding:12px 14px;margin-bottom:8px;}' +
             '.tp-mac-tar{flex:0 0 58px;text-align:center;}' +
-            '.tp-mac-gun{font-size:0.66rem;color:#64748b;text-transform:uppercase;font-weight:700;}' +
-            '.tp-mac-saat{font-size:0.95rem;font-weight:900;color:#ff7849;}' +
+            '.tp-mac-gun{font-size:0.66rem;color:#a3c2c5;text-transform:uppercase;font-weight:700;}' +
+            '.tp-mac-saat{font-size:0.95rem;font-weight:900;color:#ff7a2f;}' +
             '.tp-mac-orta{flex:1;min-width:0;}' +
-            '.tp-mac-rakip{font-size:0.92rem;font-weight:700;color:#e2e8f0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}' +
-            '.tp-mac-rakip b{color:#94a3b8;font-weight:600;font-size:0.8rem;}' +
-            '.tp-mac-alt{font-size:0.72rem;color:#5b738f;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}' +
-            '.tp-mac-kat{flex-shrink:0;font-size:0.66rem;font-weight:700;color:#94a3b8;background:#1e293b;border:1px solid #334155;padding:3px 9px;border-radius:8px;}' +
+            '.tp-mac-rakip{font-size:0.92rem;font-weight:700;color:#d7e6e4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}' +
+            '.tp-mac-rakip b{color:#a3c2c5;font-weight:600;font-size:0.8rem;}' +
+            '.tp-mac-alt{font-size:0.72rem;color:#a3c2c5;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}' +
+            '.tp-mac-kat{flex-shrink:0;font-size:0.66rem;font-weight:700;color:#a3c2c5;background:#134a55;border:1px solid #2c6672;padding:3px 9px;border-radius:8px;}' +
             // son sonuclar
-            '.tp-son{display:flex;align-items:center;gap:14px;background:#0f172a;border:1px solid #1e293b;border-radius:13px;padding:10px 14px;margin-bottom:8px;}' +
+            '.tp-son{display:flex;align-items:center;gap:14px;background:#0b2e36;border:1px solid #134a55;border-radius:13px;padding:10px 14px;margin-bottom:8px;}' +
             '.tp-son-skor{flex:0 0 auto;min-width:66px;font-family:"Space Grotesk",Inter,sans-serif;font-size:1.1rem;font-weight:800;border-radius:10px;padding:6px 8px;display:flex;align-items:center;justify-content:center;}' +
             '.tp-son-skor i{font-style:normal;opacity:0.5;margin:0 2px;}' +
-            '.tp-son-skor.win{color:#34d399;background:rgba(52,211,153,0.12);}' +
-            '.tp-son-skor.loss{color:#f87171;background:rgba(248,113,113,0.12);}' +
+            '.tp-son-skor.win{color:#7ddba3;background:rgba(125, 219, 163,0.12);}' +
+            '.tp-son-skor.loss{color:#f58a8a;background:rgba(245, 138, 138,0.12);}' +
             '.tp-son-gm{font-size:0.64rem;font-weight:900;margin-right:5px;opacity:0.85;}' +
             '.tp-son-orta{flex:1;min-width:0;}' +
-            '.tp-son-rakip{font-size:0.9rem;font-weight:700;color:#e2e8f0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}' +
-            '.tp-son-rakip b{color:#94a3b8;font-weight:600;font-size:0.78rem;}' +
-            '.tp-son-alt{font-size:0.72rem;color:#5b738f;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}' +
+            '.tp-son-rakip{font-size:0.9rem;font-weight:700;color:#d7e6e4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}' +
+            '.tp-son-rakip b{color:#a3c2c5;font-weight:600;font-size:0.78rem;}' +
+            '.tp-son-alt{font-size:0.72rem;color:#a3c2c5;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}' +
             '@media(max-width:560px){.tp-head{padding:16px;gap:12px;}.tp-logo,.tp-logo-fb{width:50px;height:50px;font-size:1.3rem;}.tp-ad{font-size:1.2rem;}.tp-mac-kat{display:none;}.tp-son-skor{font-size:1rem;min-width:58px;}}';
         document.head.appendChild(s);
     }
@@ -1151,7 +1151,7 @@
         });
         sonuclar.sort(function (a, b) { return (b.tarih + b.saat).localeCompare(a.tarih + a.saat); });
         if (sonuclar.length) {
-            var sh = '<div class="tp-sec-lbl">📋 Son Sonuçları <span style="color:#64748b;font-weight:600;text-transform:none;letter-spacing:0;">(' + sonuclar.length + ')</span></div><div class="tp-sec">';
+            var sh = '<div class="tp-sec-lbl">📋 Son Sonuçları <span style="color:#a3c2c5;font-weight:600;text-transform:none;letter-spacing:0;">(' + sonuclar.length + ')</span></div><div class="tp-sec">';
             sonuclar.slice(0, 12).forEach(function (r) {
                 var benEv = ayniTakim(r.a, takimAdi);
                 var rakip = benEv ? r.b : r.a;
@@ -1204,7 +1204,7 @@
             return ayniTakim(m.a, takimAdi) || ayniTakim(m.b, takimAdi);
         });
         maclar.sort(function (a, b) { return (a.tarih + a.saat).localeCompare(b.tarih + b.saat); });
-        var mh = '<div class="tp-sec-lbl">🏀 Maçları <span style="color:#64748b;font-weight:600;text-transform:none;letter-spacing:0;">(' + maclar.length + ')</span></div><div class="tp-sec">';
+        var mh = '<div class="tp-sec-lbl">🏀 Maçları <span style="color:#a3c2c5;font-weight:600;text-transform:none;letter-spacing:0;">(' + maclar.length + ')</span></div><div class="tp-sec">';
         if (!maclar.length) {
             mh += '<div class="tp-bos">Yaklaşan maç bulunamadı.</div>';
         } else {
@@ -1264,9 +1264,9 @@
         var s = document.createElement('style');
         s.id = 'favSt';
         s.textContent =
-            '.tp-fav{flex-shrink:0;margin-left:auto;align-self:flex-start;background:rgba(255,77,5,0.1);border:1.5px solid rgba(255,77,5,0.4);color:#ffb98f;font-family:Inter,sans-serif;font-size:0.82rem;font-weight:700;padding:8px 14px;border-radius:50px;cursor:pointer;white-space:nowrap;transition:all 0.18s;-webkit-tap-highlight-color:transparent;}' +
-            '.tp-fav:hover{border-color:#ff4d05;color:#fff;}' +
-            '.tp-fav.ac{background:#ff4d05;border-color:#ff4d05;color:#fff;box-shadow:0 6px 18px -6px rgba(255,77,5,0.6);}';
+            '.tp-fav{flex-shrink:0;margin-left:auto;align-self:flex-start;background:rgba(255, 122, 47,0.1);border:1.5px solid rgba(255, 122, 47,0.4);color:#ffc49b;font-family:Inter,sans-serif;font-size:0.82rem;font-weight:700;padding:8px 14px;border-radius:50px;cursor:pointer;white-space:nowrap;transition:all 0.18s;-webkit-tap-highlight-color:transparent;}' +
+            '.tp-fav:hover{border-color:#ff7a2f;color:#fff;}' +
+            '.tp-fav.ac{background:#ff7a2f;border-color:#ff7a2f;color:#1f0e04;box-shadow:0 6px 18px -6px rgba(255, 122, 47,0.6);}';
         document.head.appendChild(s);
     }
 
@@ -1381,33 +1381,33 @@
         s.textContent = [
             /* ---- ozet banner ---- */
             '.ar-ozet{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:20px;}',
-            '.ar-ozet-ic{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#1e293b,#162032);',
-            'border:1px solid #334155;border-radius:50px;padding:10px 24px;}',
-            '.ar-ozet-top{font-size:0.82rem;color:#94a3b8;letter-spacing:0.3px;}',
-            '.ar-ozet-badge{background:linear-gradient(135deg,#ff4d05,#ff7738);color:white;font-size:0.78rem;font-weight:800;',
+            '.ar-ozet-ic{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#134a55,#134a55);',
+            'border:1px solid #2c6672;border-radius:50px;padding:10px 24px;}',
+            '.ar-ozet-top{font-size:0.82rem;color:#a3c2c5;letter-spacing:0.3px;}',
+            '.ar-ozet-badge{background:linear-gradient(135deg,#ff7a2f,#ff7a2f);color:#1f0e04;font-size:0.78rem;font-weight:800;',
             'padding:3px 12px;border-radius:20px;}',
             /* ---- gun grubu ---- */
             '.ar-gun{margin-bottom:14px;border-radius:20px;overflow:hidden;',
-            'border:1px solid #1e3a5f;box-shadow:0 4px 24px rgba(0,0,0,0.35);transition:box-shadow 0.2s;}',
+            'border:1px solid #2c6672;box-shadow:0 4px 24px rgba(0,0,0,0.35);transition:box-shadow 0.2s;}',
             '.ar-gun:hover{box-shadow:0 8px 32px rgba(0,0,0,0.5);}',
             /* ---- gun baslik ---- */
             '.ar-gun-hdr{display:flex;align-items:center;justify-content:space-between;',
-            'padding:18px 28px;background:linear-gradient(90deg,#1e3050 0%,#1a2740 100%);',
-            'border-bottom:1px solid #1e3a5f;}',
+            'padding:18px 28px;background:linear-gradient(90deg,#134a55 0%,#134a55 100%);',
+            'border-bottom:1px solid #2c6672;}',
             '.ar-gun-sol{display:flex;align-items:center;gap:16px;}',
             '.ar-gun-bar{width:4px;border-radius:3px;height:38px;flex-shrink:0;}',
-            '.ar-gun-tarih{font-size:1.05rem;font-weight:800;color:#f1f5f9;letter-spacing:-0.2px;}',
+            '.ar-gun-tarih{font-size:1.05rem;font-weight:800;color:#eef5f2;letter-spacing:-0.2px;}',
             '.ar-gun-sayi{display:inline-flex;align-items:center;gap:5px;',
             'background:rgba(255,255,255,0.06);border-radius:20px;padding:4px 12px;',
-            'font-size:0.75rem;font-weight:700;color:#64748b;}',
+            'font-size:0.75rem;font-weight:700;color:#a3c2c5;}',
             /* ---- satır ---- */
-            '.ar-satir{display:flex;align-items:stretch;border-bottom:1px solid #0d1826;',
+            '.ar-satir{display:flex;align-items:stretch;border-bottom:1px solid #1d5560;',
             'min-height:76px;transition:background 0.15s;}',
             '.ar-satir:last-child{border-bottom:none;}',
             '.ar-satir:hover{background:rgba(255,255,255,0.03);}',
             /* saat */
             '.ar-saat{flex:0 0 110px;display:flex;flex-direction:column;align-items:center;justify-content:center;',
-            'gap:3px;border-right:1px solid #0d1826;padding:0 12px;}',
+            'gap:3px;border-right:1px solid #1d5560;padding:0 12px;}',
             '.ar-saat-val{font-size:1.05rem;font-weight:900;letter-spacing:0.5px;}',
             '.ar-saat-ico{font-size:0.7rem;opacity:0.4;}',
             /* orta */
@@ -1415,26 +1415,26 @@
             '.ar-takim{flex:1;display:flex;align-items:center;gap:9px;min-width:0;padding:0 20px;}',
             '.ar-takim-a{justify-content:flex-end;}',
             '.ar-takim-b{justify-content:flex-start;}',
-            '.ar-takim-isim{font-size:1rem;font-weight:700;color:#e2e8f0;',
+            '.ar-takim-isim{font-size:1rem;font-weight:700;color:#d7e6e4;',
             'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}',
             '.ar-vs{flex:0 0 52px;display:flex;align-items:center;justify-content:center;}',
             '.ar-vs-ic{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;',
-            'background:#0a1628;border:1.5px solid #1e3050;',
-            'font-size:0.65rem;font-weight:900;color:#2d4060;letter-spacing:1px;}',
+            'background:#0b2e36;border:1.5px solid #134a55;',
+            'font-size:0.65rem;font-weight:900;color:#a3c2c5;letter-spacing:1px;}',
             /* meta */
             '.ar-meta{flex:0 0 230px;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;',
-            'gap:7px;padding:14px 24px 14px 14px;border-left:1px solid #0d1826;}',
+            'gap:7px;padding:14px 24px 14px 14px;border-left:1px solid #1d5560;}',
             '.ar-rozet{font-size:0.74rem;font-weight:800;padding:4px 14px;border-radius:20px;white-space:nowrap;}',
-            '.ar-salon{font-size:0.72rem;color:#3d5068;text-align:right;',
+            '.ar-salon{font-size:0.72rem;color:#a3c2c5;text-align:right;',
             'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:210px;}',
             '.ar-salon::before{content:"📍 ";font-size:0.65rem;}',
             '.ar-grup{font-size:0.68rem;font-weight:700;padding:2px 10px;border-radius:8px;',
-            'background:#0f1929;color:#475569;border:1px solid #1e293b;}',
+            'background:#0b2e36;color:#a3c2c5;border:1px solid #134a55;}',
             /* bos sonuc */
             '.ar-bos{text-align:center;padding:60px 20px;}',
             '.ar-bos-ico{font-size:3rem;margin-bottom:16px;}',
-            '.ar-bos-txt{font-size:1rem;font-weight:700;color:#475569;margin-bottom:6px;}',
-            '.ar-bos-alt{font-size:0.85rem;color:#334155;}',
+            '.ar-bos-txt{font-size:1rem;font-weight:700;color:#a3c2c5;margin-bottom:6px;}',
+            '.ar-bos-alt{font-size:0.85rem;color:#a3c2c5;}',
             /* mobil */
             '@media(max-width:768px){',
             '.ar-satir{flex-direction:column;align-items:stretch;gap:10px;padding:13px 15px;min-height:0;}',
@@ -1446,7 +1446,7 @@
             '.ar-takim-isim{font-size:0.9rem;white-space:normal;}',
             '.ar-vs{flex:0 0 42px;}',
             '.ar-vs-ic{width:30px;height:30px;font-size:0.55rem;}',
-            '.ar-meta{display:flex;flex:none;width:100%;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px;border-left:none;border-top:1px solid #0d1826;padding:10px 0 0;}',
+            '.ar-meta{display:flex;flex:none;width:100%;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px;border-left:none;border-top:1px solid #1d5560;padding:10px 0 0;}',
             '.ar-rozet{font-size:0.7rem;padding:3px 11px;}',
             '.ar-salon{max-width:none;text-align:left;font-size:0.8rem;}',
             '.ar-gun-hdr{padding:12px 16px;}',
@@ -1521,7 +1521,7 @@
         tarihler.forEach(function(t) {
             var maclar = gruplar[t].sort(function(a, b) { return a.saat.localeCompare(b.saat); });
             var ilk = maclar[0];
-            var gunRenk = '#ff4d05';
+            var gunRenk = '#ff7a2f';
 
             var gun = document.createElement('div');
             gun.className = 'ar-gun';
@@ -1631,7 +1631,7 @@
             document.getElementById('durationVal').textContent = val + ' dakika';
             var pct = ((val - 20) / (120 - 20)) * 100;
             document.getElementById('durationSlider').style.background =
-                'linear-gradient(to right, #ff4d05 0%, #ff4d05 ' + pct + '%, #334155 ' + pct + '%, #334155 100%)';
+                'linear-gradient(to right, #ff7a2f 0%, #ff7a2f ' + pct + '%, #2c6672 ' + pct + '%, #2c6672 100%)';
         }
 
         // SPOR SEÇİMİ
@@ -1763,7 +1763,7 @@
         function renderProgram(program) {
             var container = document.getElementById('programDays');
             container.innerHTML = program.map(function(p) {
-                return '<div class="program-day" style="' + (p.isRest ? 'border-left-color:#2ecc71' : '') + '">' +
+                return '<div class="program-day" style="' + (p.isRest ? 'border-left-color:#7ddba3' : '') + '">' +
                     '<h4>' + p.day + ' — ' + p.type + '</h4>' +
                     '<ul>' + p.items.map(function(item) { return '<li>' + item + '</li>'; }).join('') + '</ul>' +
                     '</div>';
@@ -1839,9 +1839,9 @@
         var mealsEl = document.getElementById('dietMeals');
         mealsEl.innerHTML = meals.map(function(m) {
             return '<div class="card"><h3>' + m.title + '</h3>' +
-                '<p style="color:#94a3b8;font-size:0.8rem;margin-bottom:10px;">' + m.kcal + ' kcal</p>' +
+                '<p style="color:#a3c2c5;font-size:0.8rem;margin-bottom:10px;">' + m.kcal + ' kcal</p>' +
                 '<ul style="list-style:none;">' +
-                m.items.map(function(i) { return '<li style="padding:4px 0;border-bottom:1px solid #334155;font-size:0.88rem;">▸ ' + i + '</li>'; }).join('') +
+                m.items.map(function(i) { return '<li style="padding:4px 0;border-bottom:1px solid #2c6672;font-size:0.88rem;">▸ ' + i + '</li>'; }).join('') +
                 '</ul></div>';
         }).join('');
 
@@ -1867,10 +1867,10 @@
                                 '☕ Kafein: 3-6mg/kg, antrenman 45-60dk öncesi (maksimum etki)']
             };
             var goalTips = tips[goal] || tips['koru'];
-            notesEl.innerHTML = '<h3 style="color:#ff4d05;margin-bottom:12px;">💡 Beslenme İpuçları</h3>' +
+            notesEl.innerHTML = '<h3 style="color:#ff7a2f;margin-bottom:12px;">💡 Beslenme İpuçları</h3>' +
                 '<ul style="list-style:none;">' +
                 goalTips.map(function(t) {
-                    return '<li style="padding:7px 0;border-bottom:1px solid #1e293b;font-size:0.87rem;color:#cbd5e1;">' + t + '</li>';
+                    return '<li style="padding:7px 0;border-bottom:1px solid #134a55;font-size:0.87rem;color:#d7e6e4;">' + t + '</li>';
                 }).join('') + '</ul>';
         }
 
@@ -2046,16 +2046,16 @@
     }
 
     function bmiCat(b) {
-        if (b < 18.5) return { l: 'Zayıf', c: '#60a5fa' };
-        if (b < 25)   return { l: 'Normal', c: '#2ecc71' };
-        if (b < 30)   return { l: 'Fazla Kilolu', c: '#facc15' };
-        if (b < 35)   return { l: 'Obez (Sınıf 1)', c: '#f97316' };
-        return { l: 'Obez (Sınıf 2+)', c: '#ef4444' };
+        if (b < 18.5) return { l: 'Zayıf', c: '#8fd0da' };
+        if (b < 25)   return { l: 'Normal', c: '#7ddba3' };
+        if (b < 30)   return { l: 'Fazla Kilolu', c: '#e6b978' };
+        if (b < 35)   return { l: 'Obez (Sınıf 1)', c: '#ff7a2f' };
+        return { l: 'Obez (Sınıf 2+)', c: '#f58a8a' };
     }
     function bfCat(bf, gender) {
         var t = (gender === 'female')
-            ? [{ m: 13, l: 'Esansiyel', c: '#60a5fa' }, { m: 20, l: 'Atletik', c: '#2ecc71' }, { m: 24, l: 'Fit', c: '#22c55e' }, { m: 31, l: 'Ortalama', c: '#facc15' }, { m: 999, l: 'Yüksek', c: '#ef4444' }]
-            : [{ m: 5,  l: 'Esansiyel', c: '#60a5fa' }, { m: 13, l: 'Atletik', c: '#2ecc71' }, { m: 17, l: 'Fit', c: '#22c55e' }, { m: 24, l: 'Ortalama', c: '#facc15' }, { m: 999, l: 'Yüksek', c: '#ef4444' }];
+            ? [{ m: 13, l: 'Esansiyel', c: '#8fd0da' }, { m: 20, l: 'Atletik', c: '#7ddba3' }, { m: 24, l: 'Fit', c: '#7ddba3' }, { m: 31, l: 'Ortalama', c: '#e6b978' }, { m: 999, l: 'Yüksek', c: '#f58a8a' }]
+            : [{ m: 5,  l: 'Esansiyel', c: '#8fd0da' }, { m: 13, l: 'Atletik', c: '#7ddba3' }, { m: 17, l: 'Fit', c: '#7ddba3' }, { m: 24, l: 'Ortalama', c: '#e6b978' }, { m: 999, l: 'Yüksek', c: '#f58a8a' }];
         for (var i = 0; i < t.length; i++) { if (bf <= t[i].m) return t[i]; }
         return t[t.length - 1];
     }
@@ -2083,11 +2083,11 @@
         var bmiPos = Math.max(2, Math.min(98, (bmi - 15) / (35 - 15) * 100));
 
         var html = '';
-        html += '<div style="background:#1e293b;border:1px solid #334155;border-radius:18px;padding:24px;margin-bottom:18px;">';
+        html += '<div style="background:#134a55;border:1px solid #2c6672;border-radius:18px;padding:24px;margin-bottom:18px;">';
         html += '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:6px;"><h3 style="font-family:\'Space Grotesk\',Inter,sans-serif;color:#fff;font-size:1.1rem;">Vücut Kitle İndeksi (BMI)</h3><span class="result-cat" style="background:' + bc.c + '22;color:' + bc.c + ';border:1px solid ' + bc.c + '55;">' + bmi.toFixed(1) + ' · ' + bc.l + '</span></div>';
         html += '<div class="meter"><div class="meter-marker" style="left:' + bmiPos + '%;"></div></div>';
         html += '<div class="meter-scale"><span>15</span><span>18.5</span><span>25</span><span>30</span><span>35+</span></div>';
-        html += '<p style="font-size:0.83rem;color:#94a3b8;margin-top:13px;">Boyuna göre sağlıklı kilo aralığı: <strong style="color:#2ecc71;">' + hwMin.toFixed(1) + '–' + hwMax.toFixed(1) + ' kg</strong></p>';
+        html += '<p style="font-size:0.83rem;color:#a3c2c5;margin-top:13px;">Boyuna göre sağlıklı kilo aralığı: <strong style="color:#7ddba3;">' + hwMin.toFixed(1) + '–' + hwMax.toFixed(1) + ' kg</strong></p>';
         html += '</div>';
 
         // US Navy vücut yağ oranı
@@ -2108,18 +2108,18 @@
             var bfPos = Math.max(2, Math.min(98, (bf - lo) / (hi - lo) * 100));
             var fatMass = Math.round(w * bf / 100 * 10) / 10;
             var leanMass = Math.round((w - fatMass) * 10) / 10;
-            html += '<div style="background:#1e293b;border:1px solid #334155;border-radius:18px;padding:24px;">';
+            html += '<div style="background:#134a55;border:1px solid #2c6672;border-radius:18px;padding:24px;">';
             html += '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:6px;"><h3 style="font-family:\'Space Grotesk\',Inter,sans-serif;color:#fff;font-size:1.1rem;">Vücut Yağ Oranı</h3><span class="result-cat" style="background:' + fc.c + '22;color:' + fc.c + ';border:1px solid ' + fc.c + '55;">%' + bf.toFixed(1) + ' · ' + fc.l + '</span></div>';
-            html += '<div class="meter" style="background:linear-gradient(90deg,#60a5fa,#2ecc71 30%,#facc15 65%,#ef4444);"><div class="meter-marker" style="left:' + bfPos + '%;"></div></div>';
+            html += '<div class="meter" style="background:linear-gradient(90deg,#8fd0da,#7ddba3 30%,#e6b978 65%,#f58a8a);"><div class="meter-marker" style="left:' + bfPos + '%;"></div></div>';
             html += '<div class="meter-scale"><span>%' + lo + '</span><span>Atletik</span><span>Fit</span><span>Ortalama</span><span>%' + hi + '+</span></div>';
-            html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;"><div class="stat-card"><div class="stat-val" style="color:#f97316;">' + fatMass + ' kg</div><div class="stat-lbl">Yağ Kütlesi</div></div><div class="stat-card"><div class="stat-val" style="color:#2ecc71;">' + leanMass + ' kg</div><div class="stat-lbl">Yağsız Kütle</div></div></div>';
-            html += '<p style="font-size:0.74rem;color:#5d6b82;margin-top:12px;">US Navy çevre ölçümü yöntemi · yaklaşık ±%3–4 doğruluk.</p>';
+            html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;"><div class="stat-card"><div class="stat-val" style="color:#ff7a2f;">' + fatMass + ' kg</div><div class="stat-lbl">Yağ Kütlesi</div></div><div class="stat-card"><div class="stat-val" style="color:#7ddba3;">' + leanMass + ' kg</div><div class="stat-lbl">Yağsız Kütle</div></div></div>';
+            html += '<p style="font-size:0.74rem;color:#a3c2c5;margin-top:12px;">US Navy çevre ölçümü yöntemi · yaklaşık ±%3–4 doğruluk.</p>';
             html += '</div>';
         } else {
             var msg = (!g) ? 'Yağ oranı için cinsiyet seç ve mezura ölçümlerini gir.'
                 : (g === 'female' && !hip ? 'Kadınlar için kalça çevresi ölçümü de gerekli.'
                 : 'Yağ oranı için boyun ve bel çevresi ölçümlerini gir.');
-            html += '<div style="background:rgba(15,23,42,0.6);border:1px dashed #475569;border-radius:18px;padding:20px;text-align:center;color:#94a3b8;font-size:0.88rem;">📏 ' + msg + '</div>';
+            html += '<div style="background:rgba(8, 37, 44,0.6);border:1px dashed #a3c2c5;border-radius:18px;padding:20px;text-align:center;color:#a3c2c5;font-size:0.88rem;">📏 ' + msg + '</div>';
         }
 
         var box = document.getElementById('bfResult');
@@ -2179,11 +2179,11 @@
         return Math.max(0, Math.min(100, Math.round(50 + ver * 1.8)));
     }
     function perfEtiket(d) {
-        if (d >= 80) return { t: 'Mükemmel · MVP', c: '#f59e0b' };
-        if (d >= 60) return { t: 'Çok İyi',        c: '#22c55e' };
-        if (d >= 40) return { t: 'İyi',            c: '#38bdf8' };
-        if (d >= 20) return { t: 'Orta',           c: '#a78bfa' };
-        return { t: 'Gelişime Açık', c: '#94a3b8' };
+        if (d >= 80) return { t: 'Mükemmel · MVP', c: '#e6b978' };
+        if (d >= 60) return { t: 'Çok İyi',        c: '#7ddba3' };
+        if (d >= 40) return { t: 'İyi',            c: '#8fd0da' };
+        if (d >= 20) return { t: 'Orta',           c: '#ff9457' };
+        return { t: 'Gelişime Açık', c: '#a3c2c5' };
     }
     function perfRozet(s) {
         // 10+ olan kategori sayısı: Sayı, Ribaund, Asist, Top Çalma, Blok
@@ -2234,7 +2234,7 @@
 
         var html = '<div class="calc-result-card">' +
             '<div class="perf-grade-wrap">' +
-                '<div style="text-align:center;"><div class="perf-ver" style="color:' + (ver >= 0 ? '#ff7849' : '#94a3b8') + ';">' + ver + '</div><div class="stat-lbl">Verimlilik</div></div>' +
+                '<div style="text-align:center;"><div class="perf-ver" style="color:' + (ver >= 0 ? '#ff7a2f' : '#a3c2c5') + ';">' + ver + '</div><div class="stat-lbl">Verimlilik</div></div>' +
                 '<div style="text-align:center;"><div class="perf-grade-num" style="color:' + et.c + ';">' + d + '</div><div class="stat-lbl">Derece / 100</div></div>' +
                 '<div style="text-align:center;min-width:120px;"><div class="perf-grade-lbl" style="color:' + et.c + ';">' + et.t + '</div>' +
                     (rozet ? '<div style="margin-top:10px;"><span class="perf-badge">⭐ ' + rozet + '</span></div>' : '') + '</div>' +
@@ -2312,8 +2312,8 @@
         if (!box) return;
         var arr = perfYukle();
         if (!arr.length) {
-            box.innerHTML = '<div class="calc-result-card" style="text-align:center;color:#94a3b8;">' +
-                '<p style="margin:0;font-size:0.9rem;">Henüz kayıtlı maç yok. Yukarıdan istatistik girip <strong style="color:#cbd5e1;">“Maçı Kaydet”</strong> ile gelişimini takip etmeye başla.</p></div>';
+            box.innerHTML = '<div class="calc-result-card" style="text-align:center;color:#a3c2c5;">' +
+                '<p style="margin:0;font-size:0.9rem;">Henüz kayıtlı maç yok. Yukarıdan istatistik girip <strong style="color:#d7e6e4;">“Maçı Kaydet”</strong> ile gelişimini takip etmeye başla.</p></div>';
             return;
         }
         var n = arr.length;
@@ -2341,11 +2341,11 @@
                 '<div class="perf-hist-main">' +
                     '<div class="perf-hist-top">' + (r.rakip ? perfEsc(r.rakip) : 'Maç') +
                         (best ? ' <span class="perf-badge" style="padding:3px 9px;font-size:0.68rem;">🔥 En İyi</span>' : '') +
-                        (rozet ? ' <span style="color:#f59e0b;font-size:0.7rem;font-weight:800;">' + rozet + '</span>' : '') + '</div>' +
+                        (rozet ? ' <span style="color:#e6b978;font-size:0.7rem;font-weight:800;">' + rozet + '</span>' : '') + '</div>' +
                     '<div class="perf-hist-sub">' + perfEsc(r.tarih) + (r.lig ? ' · ' + perfEsc(r.lig) : '') +
                         ' · ' + r.sayi + ' sayı · ' + r.ribaund + ' rib · ' + r.asist + ' ast · ' + r.calma + ' çal · ' + r.blok + ' blok</div>' +
                 '</div>' +
-                '<div class="perf-hist-ver" style="color:' + (r.ver >= 0 ? '#ff7849' : '#94a3b8') + ';">' + r.ver + '</div>' +
+                '<div class="perf-hist-ver" style="color:' + (r.ver >= 0 ? '#ff7a2f' : '#a3c2c5') + ';">' + r.ver + '</div>' +
                 '<button class="perf-del" onclick="perfSil(' + r.id + ')" title="Sil" aria-label="Sil">🗑</button>' +
             '</div>';
         }).join('');
@@ -2387,11 +2387,11 @@
         var glasses = Math.round(total / 250);
         var html = '<div class="calc-result-card">' +
             '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">' +
-            '<div class="stat-card"><div class="stat-val" style="color:#38bdf8;">' + liters + ' L</div><div class="stat-lbl">Günlük Su</div></div>' +
-            '<div class="stat-card"><div class="stat-val" style="color:#38bdf8;">' + glasses + '</div><div class="stat-lbl">Bardak (~250ml)</div></div>' +
+            '<div class="stat-card"><div class="stat-val" style="color:#8fd0da;">' + liters + ' L</div><div class="stat-lbl">Günlük Su</div></div>' +
+            '<div class="stat-card"><div class="stat-val" style="color:#8fd0da;">' + glasses + '</div><div class="stat-lbl">Bardak (~250ml)</div></div>' +
             '</div>' +
-            '<p style="font-size:0.84rem;color:#94a3b8;margin-top:16px;text-align:center;">Temel: <strong style="color:#cbd5e1;">' + Math.round(baseMl) + ' ml</strong>' +
-            (ex > 0 ? ' &nbsp;+&nbsp; Antrenman: <strong style="color:#cbd5e1;">' + Math.round(exMl) + ' ml</strong>' : '') + '</p>' +
+            '<p style="font-size:0.84rem;color:#a3c2c5;margin-top:16px;text-align:center;">Temel: <strong style="color:#d7e6e4;">' + Math.round(baseMl) + ' ml</strong>' +
+            (ex > 0 ? ' &nbsp;+&nbsp; Antrenman: <strong style="color:#d7e6e4;">' + Math.round(exMl) + ' ml</strong>' : '') + '</p>' +
             '</div>';
         var box = document.getElementById('wResult');
         box.innerHTML = html; box.style.display = 'block';
@@ -2408,11 +2408,11 @@
         var maxHR = Math.round(211 - 0.64 * age);
         var useKarvonen = rest && rest >= 30 && rest <= 120;
         var zones = [
-            { n: 'Bölge 1 · Isınma',     s: 'Çok hafif · toparlanma',   lo: 0.50, hi: 0.60, c: '#60a5fa' },
-            { n: 'Bölge 2 · Yağ Yakım',  s: 'Hafif · dayanıklılık',     lo: 0.60, hi: 0.70, c: '#22c55e' },
-            { n: 'Bölge 3 · Aerobik',    s: 'Orta · kardiyo gelişimi',  lo: 0.70, hi: 0.80, c: '#facc15' },
-            { n: 'Bölge 4 · Anaerobik',  s: 'Zor · performans',         lo: 0.80, hi: 0.90, c: '#f97316' },
-            { n: 'Bölge 5 · Maksimum',   s: 'Çok zor · sprint',         lo: 0.90, hi: 1.00, c: '#ef4444' }
+            { n: 'Bölge 1 · Isınma',     s: 'Çok hafif · toparlanma',   lo: 0.50, hi: 0.60, c: '#8fd0da' },
+            { n: 'Bölge 2 · Yağ Yakım',  s: 'Hafif · dayanıklılık',     lo: 0.60, hi: 0.70, c: '#7ddba3' },
+            { n: 'Bölge 3 · Aerobik',    s: 'Orta · kardiyo gelişimi',  lo: 0.70, hi: 0.80, c: '#e6b978' },
+            { n: 'Bölge 4 · Anaerobik',  s: 'Zor · performans',         lo: 0.80, hi: 0.90, c: '#ff7a2f' },
+            { n: 'Bölge 5 · Maksimum',   s: 'Çok zor · sprint',         lo: 0.90, hi: 1.00, c: '#f58a8a' }
         ];
         function bpm(p) {
             return useKarvonen ? Math.round((maxHR - rest) * p + rest) : Math.round(maxHR * p);
@@ -2425,9 +2425,9 @@
         var html = '<div class="calc-result-card">' +
             '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">' +
             '<h3 style="font-family:\'Space Grotesk\',Inter,sans-serif;color:#fff;font-size:1.1rem;">Maks. Kalp Atışı</h3>' +
-            '<span class="result-cat" style="background:rgba(239,68,68,0.15);color:#f87171;border:1px solid rgba(239,68,68,0.35);">' + maxHR + ' bpm</span></div>' +
+            '<span class="result-cat" style="background:rgba(245, 138, 138,0.15);color:#f58a8a;border:1px solid rgba(245, 138, 138,0.35);">' + maxHR + ' bpm</span></div>' +
             rows +
-            '<p style="font-size:0.74rem;color:#5d6b82;margin-top:12px;">' + (useKarvonen ? 'Karvonen yöntemi (dinlenme nabzı dahil) — daha kişisel.' : 'Dinlenme nabzı girersen Karvonen yöntemiyle daha kişisel sonuç alırsın.') + '</p>' +
+            '<p style="font-size:0.74rem;color:#a3c2c5;margin-top:12px;">' + (useKarvonen ? 'Karvonen yöntemi (dinlenme nabzı dahil) — daha kişisel.' : 'Dinlenme nabzı girersen Karvonen yöntemiyle daha kişisel sonuç alırsın.') + '</p>' +
             '</div>';
         var box = document.getElementById('hrResult');
         box.innerHTML = html; box.style.display = 'block';
@@ -2456,10 +2456,10 @@
         var html = '<div class="calc-result-card">' +
             '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:8px;">' +
             '<h3 style="font-family:\'Space Grotesk\',Inter,sans-serif;color:#fff;font-size:1.1rem;">Tahmini 1RM</h3>' +
-            '<span class="result-cat" style="background:rgba(255,90,24,0.15);color:#ff8a45;border:1px solid rgba(255,90,24,0.35);">' + oneRM + ' kg</span></div>' +
-            '<p style="font-size:0.8rem;color:#94a3b8;margin-bottom:14px;">Antrenman yüzdesine göre kaldırman gereken ağırlıklar:</p>' +
+            '<span class="result-cat" style="background:rgba(255, 122, 47,0.15);color:#ff9457;border:1px solid rgba(255, 122, 47,0.35);">' + oneRM + ' kg</span></div>' +
+            '<p style="font-size:0.8rem;color:#a3c2c5;margin-bottom:14px;">Antrenman yüzdesine göre kaldırman gereken ağırlıklar:</p>' +
             rows +
-            '<p style="font-size:0.74rem;color:#5d6b82;margin-top:12px;">Epley &amp; Brzycki formüllerinin ortalaması.</p>' +
+            '<p style="font-size:0.74rem;color:#a3c2c5;margin-top:12px;">Epley &amp; Brzycki formüllerinin ortalaması.</p>' +
             '</div>';
         var box = document.getElementById('rmResult');
         box.innerHTML = html; box.style.display = 'block';
