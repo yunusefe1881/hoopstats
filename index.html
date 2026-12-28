@@ -4,13 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <script>(function(){var d=document.documentElement,skip=false;try{skip=!/[?&]intro=1(&|$)/.test(location.search)&&sessionStorage.getItem("hoopIntroSeen")==="1"}catch(e){}try{if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)skip=true}catch(e){}d.classList.add(skip?"no-intro":"intro-on")})();</script>
-    <title>HoopStats | Diyet, Antrenman ve Maç Takvimi</title>
+    <title>HoopStats | İstanbul altyapı basketbol maç programı ve puan durumu</title>
+    <meta name="description" content="İstanbul altyapı basketbol liglerinde maç nerede, saat kaçta? U10'dan U18'e haftalık program, salonlar, puan tabloları ve oyuncular için antrenman araçları.">
+    <link rel="canonical" href="https://yunusefe1881.github.io/hoopstats/">
+    <meta name="theme-color" content="#08252c">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:title" content="HoopStats | İstanbul altyapı basketbolu">
+    <meta property="og:description" content="Haftalık maç programı, salonlar ve puan tabloları.">
+    <meta property="og:url" content="https://yunusefe1881.github.io/hoopstats/">
+    <meta property="og:image" content="https://yunusefe1881.github.io/hoopstats/images/logo.png">
     <link rel="icon" type="image/png" href="images/logo-icon.png">
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261228">
+    <link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,400..800&family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=20261228b">
+    <link rel="stylesheet" href="home.css?v=20261228b">
     <link rel="stylesheet" href="intro.css?v=20261228">
     <noscript><style>#introSplash{display:none!important}html.intro-on{overflow:auto!important}</style></noscript>
 </head>
@@ -28,9 +38,39 @@
     </div>
 
 
-    <header>
-        <div class="logo" onclick="showView('home')"><img class="logo-img" src="images/logo-header.webp" width="137" height="54" alt="HoopStats"><span class="view-label" id="currentViewLabel"></span></div>
-        <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menüyü aç/kapat">
+    <!-- İKON SETİ -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+        <symbol id="ik-ev" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/></symbol>
+        <symbol id="ik-top" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3.4 3.6 3.4 9.2 0 12.8M18.4 5.6c-3.4 3.6-3.4 9.2 0 12.8"/></symbol>
+        <symbol id="ik-tablo" viewBox="0 0 24 24"><path d="M4 20V11h4.7v9M9.7 20V4h4.6v16M15.300 20v-6H20v6M2.500 20h19"/></symbol>
+        <symbol id="ik-halter" viewBox="0 0 24 24"><path d="M7 6v12M4 9v6M17 6v12M20 9v6M7 12h10"/></symbol>
+        <symbol id="ik-tabak" viewBox="0 0 24 24"><path d="M6 3v7a2.500 2.500 0 0 0 5 0V3M8.500 3v18M17 21v-7h-2.500V8c0-3 1.200-4.500 2.500-5z"/></symbol>
+        <symbol id="ik-hesap" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.500 7h7M8.500 12h.01M12 12h.01M15.500 12h.01M8.500 16.500h.01M12 16.500h.01M15.500 16.500h.01"/></symbol>
+        <symbol id="ik-grafik" viewBox="0 0 24 24"><path d="m3 17 5.500-6 4 3.500L21 6M15.500 6H21v5.500"/></symbol>
+        <symbol id="ik-plan" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8.500 3v4M15.500 3v4M9 15.500l2 2 4-4"/></symbol>
+        <symbol id="ik-ara" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></symbol>
+        <symbol id="ik-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+        <symbol id="ik-kapat" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+        <symbol id="ik-konum" viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></symbol>
+        <symbol id="ik-sol" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+        <symbol id="ik-sag" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+        <symbol id="ik-yildiz" viewBox="0 0 24 24"><path d="m12 3.500 2.600 5.400 5.900.8-4.300 4.100 1 5.900L12 16.900l-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/></symbol>
+    </defs></svg>
+    <a class="atla" href="#icerik">İçeriğe geç</a>
+
+    <header class="ust">
+        <a class="logo" href="#home" onclick="showView('home',event)" aria-label="HoopStats ana sayfa"><img class="logo-img" src="images/logo-header.webp" width="137" height="54" alt="HoopStats"></a>
+        <span class="view-label" id="currentViewLabel"></span>
+        <nav class="ust-nav" aria-label="Ana menü">
+            <a href="#matches" data-view="matches" onclick="showView('matches',event)">Maçlar</a>
+            <a href="#standings" data-view="standings" onclick="showView('standings',event)">Puan durumu</a>
+            <a href="#training" data-view="training" onclick="showView('training',event)">Antrenman</a>
+            <a href="#diet" data-view="diet" onclick="showView('diet',event)">Beslenme</a>
+            <a href="#calc" data-view="calc" onclick="showView('calc',event)">Hesaplayıcılar</a>
+            <a href="#performans" data-view="performans" onclick="showView('performans',event)">Performans</a>
+        </nav>
+        <button class="ust-ara" type="button" data-ara aria-label="Takım ara"><svg class="ik" aria-hidden="true"><use href="#ik-ara"/></svg><span>Takım ara</span></button>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="mobMenu">
             <span></span><span></span><span></span>
         </button>
     </header>
@@ -38,19 +78,19 @@
     <!-- MOBİL ALT NAVİGASYON -->
     <nav class="bottom-nav" id="bottomNav" aria-label="Alt menü">
         <button class="bn-item" data-view="home" onclick="showView('home')">
-            <span class="bn-ico">🏠</span><span class="bn-lbl">Ana Sayfa</span>
+            <span class="bn-ico"><svg class="ik" aria-hidden="true"><use href="#ik-ev"/></svg></span><span class="bn-lbl">Ana Sayfa</span>
         </button>
         <button class="bn-item" data-view="matches" onclick="showView('matches')">
-            <span class="bn-ico">🏀</span><span class="bn-lbl">Maçlar</span>
+            <span class="bn-ico"><svg class="ik" aria-hidden="true"><use href="#ik-top"/></svg></span><span class="bn-lbl">Maçlar</span>
         </button>
         <button class="bn-item" data-view="standings" onclick="showView('standings')">
-            <span class="bn-ico">📊</span><span class="bn-lbl">Puan</span>
+            <span class="bn-ico"><svg class="ik" aria-hidden="true"><use href="#ik-tablo"/></svg></span><span class="bn-lbl">Puan</span>
         </button>
         <button class="bn-item" data-view="performans" onclick="showView('performans')">
-            <span class="bn-ico">📈</span><span class="bn-lbl">Performans</span>
+            <span class="bn-ico"><svg class="ik" aria-hidden="true"><use href="#ik-grafik"/></svg></span><span class="bn-lbl">Performans</span>
         </button>
         <button class="bn-item bn-menu" onclick="toggleMenu()" aria-label="Menüyü aç">
-            <span class="bn-ico">☰</span><span class="bn-lbl">Menü</span>
+            <span class="bn-ico"><svg class="ik" aria-hidden="true"><use href="#ik-menu"/></svg></span><span class="bn-lbl">Menü</span>
         </button>
     </nav>
 
@@ -62,124 +102,155 @@
             <button class="drawer-x" onclick="closeMenu()" aria-label="Kapat">✕</button>
         </div>
         <div class="drawer-section-label">Keşfet</div>
-        <a class="drawer-item" data-view="home" onclick="showView('home',event)">
-            <span class="di-ico">🏠</span>
+        <a class="drawer-item" href="#home" data-view="home" onclick="showView('home',event)">
+            <span class="di-ico"><svg class="ik" aria-hidden="true"><use href="#ik-ev"/></svg></span>
             <span class="di-txt"><span class="di-title">Ana Sayfa</span><span class="di-desc">Genel bakış ve hızlı erişim</span></span>
             <span class="di-chev">›</span>
         </a>
-        <a class="drawer-item" data-view="matches" onclick="showView('matches',event)">
-            <span class="di-ico">🏀</span>
+        <a class="drawer-item" href="#matches" data-view="matches" onclick="showView('matches',event)">
+            <span class="di-ico"><svg class="ik" aria-hidden="true"><use href="#ik-top"/></svg></span>
             <span class="di-txt"><span class="di-title">Maç Takvimi</span><span class="di-desc">Lig programı ve takım araması</span></span>
             <span class="di-chev">›</span>
         </a>
-        <a class="drawer-item" data-view="standings" onclick="showView('standings',event)">
-            <span class="di-ico">📊</span>
+        <a class="drawer-item" href="#standings" data-view="standings" onclick="showView('standings',event)">
+            <span class="di-ico"><svg class="ik" aria-hidden="true"><use href="#ik-tablo"/></svg></span>
             <span class="di-txt"><span class="di-title">Puan Durumu</span><span class="di-desc">Lig tabloları ve sıralamalar</span></span>
             <span class="di-chev">›</span>
         </a>
-        <a class="drawer-item" data-view="training" onclick="showView('training',event)">
-            <span class="di-ico">💪</span>
+        <a class="drawer-item" href="#training" data-view="training" onclick="showView('training',event)">
+            <span class="di-ico"><svg class="ik" aria-hidden="true"><use href="#ik-halter"/></svg></span>
             <span class="di-txt"><span class="di-title">Antrenman</span><span class="di-desc">Spora özel haftalık programlar</span></span>
             <span class="di-chev">›</span>
         </a>
-        <a class="drawer-item" data-view="diet" onclick="showView('diet',event)">
-            <span class="di-ico">🥗</span>
+        <a class="drawer-item" href="#diet" data-view="diet" onclick="showView('diet',event)">
+            <span class="di-ico"><svg class="ik" aria-hidden="true"><use href="#ik-tabak"/></svg></span>
             <span class="di-txt"><span class="di-title">Beslenme</span><span class="di-desc">Öğün planları ve takviye rehberi</span></span>
             <span class="di-chev">›</span>
         </a>
-        <a class="drawer-item" data-view="calc" onclick="showView('calc',event)">
-            <span class="di-ico">🧮</span>
+        <a class="drawer-item" href="#calc" data-view="calc" onclick="showView('calc',event)">
+            <span class="di-ico"><svg class="ik" aria-hidden="true"><use href="#ik-hesap"/></svg></span>
             <span class="di-txt"><span class="di-title">Hesaplayıcılar</span><span class="di-desc">Kalori, BMI, su, nabız, 1RM</span></span>
             <span class="di-chev">›</span>
         </a>
-        <a class="drawer-item" data-view="performans" onclick="showView('performans',event)">
-            <span class="di-ico">📈</span>
+        <a class="drawer-item" href="#performans" data-view="performans" onclick="showView('performans',event)">
+            <span class="di-ico"><svg class="ik" aria-hidden="true"><use href="#ik-grafik"/></svg></span>
             <span class="di-txt"><span class="di-title">Performans</span><span class="di-desc">Maç verimliliği & gelişim takibi</span></span>
             <span class="di-chev">›</span>
         </a>
         <div class="drawer-section-label">Araçlar</div>
-        <a class="drawer-item" onclick="closeMenu();openModal();">
-            <span class="di-ico">🚀</span>
+        <a class="drawer-item" href="#" role="button" onclick="event.preventDefault();closeMenu();openModal();">
+            <span class="di-ico"><svg class="ik" aria-hidden="true"><use href="#ik-plan"/></svg></span>
             <span class="di-txt"><span class="di-title">Kişisel Program</span><span class="di-desc">Sana özel plan oluştur</span></span>
             <span class="di-chev">›</span>
         </a>
         <div class="drawer-foot">İstanbul Altyapı Basketbol · IST-BASKEPORTAL</div>
     </nav>
 
-    <section class="hero" id="heroSection">
-        <div class="hero-inner">
-            <span class="hero-eyebrow"><span class="dot"></span>İstanbul Altyapı Basketbol · Canlı Lig Takibi</span>
-            <h1>Playoff <span class="hl">Maç Heyecanı</span></h1>
-            <p>İstanbul Altyapı Basketbol Ligleri, kişiye özel antrenman programları ve sporcu beslenme planları — tek bir uygulamada.</p>
-            <div class="hero-cta">
-                <a href="#matches" class="hero-btn primary" onclick="showView('matches',event)">🏀 Maç Takvimini Gör</a>
-                <a href="#training" class="hero-btn ghost" onclick="showView('training',event)">💪 Antrenman Programları</a>
+    <main id="icerik" tabindex="-1">
+    <!-- ANA SAYFA · davranış: home.js, görünüm: home.css -->
+    <section class="hm hm-hero" id="heroSection" aria-labelledby="hmBaslik">
+        <div class="hm-ic hm-hero-grid">
+            <div class="hm-giris">
+                <h1 id="hmBaslik">Maç nerede, saat&nbsp;kaçta?</h1>
+                <p class="hm-lead">İstanbul altyapı basketbol liglerinin haftalık programı, salonları ve puan tabloları tek yerde.</p>
+                <button class="hm-arama-ac" type="button" data-ara>
+                    <svg class="ik" aria-hidden="true"><use href="#ik-ara"/></svg>
+                    <span>Takımını bul</span>
+                </button>
+                <div class="hm-cta">
+                    <button class="hm-btn hm-btn-ana" type="button" data-git="matches">Haftanın programı</button>
+                    <button class="hm-btn" type="button" data-git="standings">Puan tabloları</button>
+                </div>
+                <div id="hmFavori" class="hm-fav"></div>
+            </div>
+            <div class="hm-saha">
+                <div class="hm-gunler" id="hmGunler" role="group" aria-label="Maç günü seç"></div>
+                <div class="hm-yay" id="hmYay"><div class="hm-yay-iskelet" aria-hidden="true"></div></div>
             </div>
         </div>
-        <div class="scroll-cue" aria-hidden="true"></div>
     </section>
 
-    <!-- ANA SAYFA HUB -->
-    <section id="homeHub">
-        <div id="bugunBanner" class="bugun-banner" style="display:none;"></div>
-        <div id="favoriBanner" style="display:none;"></div>
-        <h2>Ne yapmak istersin?</h2>
-        <div class="hub-grid">
-            <button class="hub-card" onclick="showView('matches')">
-                <span class="hub-tag">Lig</span>
-                <span class="hub-ico">🏀</span>
-                <h3>Maç Takvimi</h3>
-                <p>U10–U18 altyapı liglerinin tüm haftalık programı. Yaş ve lige göre filtrele, takım adıyla ara.</p>
-                <span class="hub-go">Takvimi aç <span>→</span></span>
-            </button>
-            <button class="hub-card" onclick="showView('standings')">
-                <span class="hub-tag">Lig</span>
-                <span class="hub-ico">📊</span>
-                <h3>Puan Durumu</h3>
-                <p>Lig tabloları: oynanan, galibiyet, mağlubiyet, averaj ve puan. Lige ve gruba göre sıralamalar.</p>
-                <span class="hub-go">Tabloları gör <span>→</span></span>
-            </button>
-            <button class="hub-card blue" onclick="showView('training')">
-                <span class="hub-tag">Program</span>
-                <span class="hub-ico">💪</span>
-                <h3>Antrenman</h3>
-                <p>Basketbol, futbol, voleybol, fitness ve koşu için seviyeye göre 7 günlük programlar ve PDF'ler.</p>
-                <span class="hub-go">Programları gör <span>→</span></span>
-            </button>
-            <button class="hub-card green" onclick="showView('diet')">
-                <span class="hub-tag">Beslenme</span>
-                <span class="hub-ico">🥗</span>
-                <h3>Beslenme</h3>
-                <p>Hazır öğün planları, sporcu takviye rehberi ve 10 dakikalık pratik tarifler.</p>
-                <span class="hub-go">Planları gör <span>→</span></span>
-            </button>
-            <button class="hub-card blue" onclick="showView('calc')">
-                <span class="hub-tag">Araçlar</span>
-                <span class="hub-ico">🧮</span>
-                <h3>Hesaplayıcılar</h3>
-                <p>Kalori &amp; makro, BMI &amp; yağ oranı, su ihtiyacı, kalp atışı bölgeleri ve 1RM kuvvet hesabı.</p>
-                <span class="hub-go">Hesapla <span>→</span></span>
-            </button>
-            <button class="hub-card" onclick="showView('performans')">
-                <span class="hub-tag">Yeni</span>
-                <span class="hub-ico">📈</span>
-                <h3>Maç Performansı</h3>
-                <p>Maçtaki sayı, ribaund, asist, top çalma/kaybı, blok ve faulü gir; verimliliğini hesapla, dereceni gör ve gelişimini takip et.</p>
-                <span class="hub-go">Hesapla <span>→</span></span>
-            </button>
-            <button class="hub-card" onclick="openModal()">
-                <span class="hub-tag">Yeni</span>
-                <span class="hub-ico">🚀</span>
-                <h3>Kişisel Program</h3>
-                <p>Günün, sporun, seviyen ve hedefine göre sana özel haftalık antrenman planı oluştur.</p>
-                <span class="hub-go">Hemen başla <span>→</span></span>
-            </button>
-        </div>
-    </section>
+    <div class="hm" id="homeHub">
+        <section class="hm-ic hm-saat" aria-labelledby="hmSaatBas">
+            <div class="hm-saat-ust">
+                <h2 id="hmSaatBas" aria-live="polite">Maçlar yükleniyor…</h2>
+                <div class="hm-saat-nav" id="hmSaatNav" hidden>
+                    <button type="button" class="hm-ok" data-saat-adim="-1" aria-label="Önceki başlama saati"><svg class="ik" aria-hidden="true"><use href="#ik-sol"/></svg></button>
+                    <button type="button" class="hm-ok" data-saat-adim="1" aria-label="Sonraki başlama saati"><svg class="ik" aria-hidden="true"><use href="#ik-sag"/></svg></button>
+                </div>
+            </div>
+            <div class="hm-maclar" id="hmMaclar">
+                <div class="hm-isk"></div><div class="hm-isk"></div><div class="hm-isk"></div>
+            </div>
+        </section>
+
+        <section class="hm-ic hm-salon" id="hmSalonBolum" aria-labelledby="hmSalonBas">
+            <div class="hm-bas">
+                <h2 id="hmSalonBas">Salon salon gün</h2>
+                <p id="hmSalonAlt">Her satır bir salon. Maça dokun, takımları ve yol tarifini gör.</p>
+            </div>
+            <div id="hmSalonlar" class="hm-salonlar"><div class="hm-isk hm-isk-uzun"></div></div>
+        </section>
+
+        <section class="hm-ic hm-sonuc" id="hmSonucBolum" aria-labelledby="hmSonucBas" hidden>
+            <div class="hm-bas"><h2 id="hmSonucBas">Son sonuçlar</h2></div>
+            <div id="hmSonuclar" class="hm-sonuclar"></div>
+        </section>
+
+        <section class="hm-parke" aria-labelledby="hmZirveBas">
+            <div class="hm-ic">
+                <div class="hm-bas">
+                    <h2 id="hmZirveBas">Ligin zirvesi</h2>
+                    <p id="hmZirveAlt">U10, U11 ve U12 takımlarının maç başına ortalamaları.</p>
+                </div>
+                <div class="hm-ligler" id="hmLigler" role="group" aria-label="Lig seç"></div>
+                <div class="hm-zirve-grid">
+                    <div class="hm-lider">
+                        <div class="hm-metrik" id="hmMetrik" role="group" aria-label="Sıralama ölçütü"></div>
+                        <ol class="hm-lider-liste" id="hmLiderler"><li class="hm-isk hm-isk-uzun"></li></ol>
+                        <button class="hm-btn hm-btn-koyu" type="button" data-tum-tablo>Tüm puan tablosunu aç</button>
+                    </div>
+                    <figure class="hm-harita">
+                        <figcaption>
+                            <strong>Hücum ve savunma haritası</strong>
+                            <span>Sağdaki takım çok atıyor, yukarıdaki az yiyor.</span>
+                        </figcaption>
+                        <div class="hm-harita-alan" id="hmHarita"></div>
+                        <div class="hm-harita-oku" id="hmHaritaOku" aria-live="polite"></div>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="hm-ic hm-kesfet" aria-labelledby="hmKesfetBas">
+            <div class="hm-bas">
+                <h2 id="hmKesfetBas">Maç haftanı planla</h2>
+                <p>Antrenmandan maç sonuna, oyuncu için ücretsiz araçlar.</p>
+            </div>
+            <div class="hm-taktik">
+                <svg class="hm-taktik-cizgi" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M20 64 C 180 0, 300 90, 420 48 S 700 10, 820 50 S 1080 76, 1180 26"/></svg>
+                <div class="hm-evre">
+                    <h3><span class="hm-isaret">X</span>Maçtan önce</h3>
+                    <button type="button" data-program><b>Kişisel program oluştur</b><span>Günlerine ve seviyene göre haftalık plan</span></button>
+                    <button type="button" data-git="training"><b>Hazır antrenmanlar</b><span>Basketbol, fitness, koşu ve PDF’ler</span></button>
+                </div>
+                <div class="hm-evre">
+                    <h3><span class="hm-isaret hm-o">O</span>Maç günü</h3>
+                    <button type="button" data-git="diet"><b>Öğün planı seç</b><span>Performans menüleri ve pratik tarifler</span></button>
+                    <button type="button" data-hesap="su"><b>Su ihtiyacını hesapla</b><span>Kilona ve antrenmanına göre</span></button>
+                </div>
+                <div class="hm-evre">
+                    <h3><span class="hm-isaret">X</span>Maçtan sonra</h3>
+                    <button type="button" data-git="performans"><b>Maç performansını kaydet</b><span>Sayı, ribaund, asist gir, gelişimini izle</span></button>
+                    <button type="button" data-hesap="hr"><b>Nabız bölgelerini bul</b><span>Toparlanma ve tempo için</span></button>
+                </div>
+            </div>
+        </section>
+    </div>
 
     <!-- MAÇ PROGRAMI -->
     <section id="matches">
-        <h2>🏀 İstanbul Altyapı 36-37. Hafta Programı</h2>
+        <h2>İstanbul Altyapı Maç Programı</h2>
 
         <!-- TAKIM ARAMA ÇUBUĞU -->
         <div id="takimAramaKutusu" style="
@@ -1080,6 +1151,8 @@
         <p class="calc-note">Veriler yalnızca bu tarayıcıda saklanır (localStorage); sunucuya gönderilmez. Tarayıcı verisini temizlersen kayıtlar da silinir.</p>
     </section>
 
+    </main>
+
     <footer>
         <img class="footer-logo" src="images/logo.webp" width="170" height="104" alt="HoopStats" loading="lazy">
         <p>&copy; 2024 IST-BASKEPORTAL | İstanbul Basketbol Altyapı Takip Sistemi</p>
@@ -1249,7 +1322,19 @@
         </div>
     </div>
 
-    <script src="app.js?v=20261228"></script>
+    <!-- TAKIM ARAMA ve MAÇ DETAYI (home.js) -->
+    <dialog class="hm hm-dlg hm-ara" id="hmAra" aria-label="Takım ara">
+        <div class="hm-ara-ust">
+            <svg class="ik" aria-hidden="true"><use href="#ik-ara"/></svg>
+            <input id="hmAraGirdi" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Fenerbahçe, Efes, Daçka…" aria-label="Takım adı" aria-controls="hmAraSonuc">
+            <button type="button" class="hm-ok" data-kapat aria-label="Aramayı kapat"><svg class="ik" aria-hidden="true"><use href="#ik-kapat"/></svg></button>
+        </div>
+        <div id="hmAraSonuc" class="hm-ara-sonuc" aria-live="polite"></div>
+    </dialog>
+    <dialog class="hm hm-dlg hm-mac-dlg" id="hmMacDlg" aria-labelledby="hmMacDlgBas"><div id="hmMacDlgIc"></div></dialog>
+
+    <script src="app.js?v=20261228b"></script>
+    <script src="home.js?v=20261228b"></script>
     <script src="intro.js?v=20261228"></script>
 </body>
 </html>

@@ -1,12 +1,14 @@
     // ===== DRAWER NAV =====
     function openMenu() {
         document.getElementById('hamburger').classList.add('ac');
+        document.getElementById('hamburger').setAttribute('aria-expanded', 'true');
         document.getElementById('mobMenu').classList.add('ac');
         var bd = document.getElementById('drawerBackdrop'); if (bd) bd.classList.add('ac');
         document.body.style.overflow = 'hidden';
     }
     function closeMenu() {
         document.getElementById('hamburger').classList.remove('ac');
+        document.getElementById('hamburger').setAttribute('aria-expanded', 'false');
         document.getElementById('mobMenu').classList.remove('ac');
         var bd = document.getElementById('drawerBackdrop'); if (bd) bd.classList.remove('ac');
         document.body.style.overflow = '';
@@ -18,14 +20,14 @@
 
     // ===== VIEW ROUTER (uygulama gibi ayrı ekranlar) =====
     var VIEW_MAP = {
-        home:     { els: ['heroSection', 'homeHub'], label: 'Ana Sayfa',   icon: '🏠' },
-        matches:  { els: ['matches'],                label: 'Maç Takvimi', icon: '🏀' },
-        standings:{ els: ['standings'],              label: 'Puan Durumu', icon: '📊' },
-        training: { els: ['training'],               label: 'Antrenman',   icon: '💪' },
-        diet:     { els: ['diet'],                   label: 'Beslenme',    icon: '🥗' },
-        calc:     { els: ['calc'],                   label: 'Hesaplayıcılar', icon: '🧮' },
-        performans:{ els: ['performans'],            label: 'Performans',  icon: '📈' },
-        takim:    { els: ['takim'],                  label: 'Takım',       icon: '👤' }
+        home:     { els: ['heroSection', 'homeHub'], label: 'Ana Sayfa' },
+        matches:  { els: ['matches'],                label: 'Maç Takvimi' },
+        standings:{ els: ['standings'],              label: 'Puan Durumu' },
+        training: { els: ['training'],               label: 'Antrenman' },
+        diet:     { els: ['diet'],                   label: 'Beslenme' },
+        calc:     { els: ['calc'],                   label: 'Hesaplayıcılar' },
+        performans:{ els: ['performans'],            label: 'Performans' },
+        takim:    { els: ['takim'],                  label: 'Takım' }
     };
     var ALL_VIEW_ELS = ['heroSection', 'homeHub', 'matches', 'standings', 'training', 'diet', 'calc', 'performans', 'takim'];
     var _aktifView = 'home';
@@ -34,6 +36,7 @@
         if (ev && ev.preventDefault) ev.preventDefault();
         if (!VIEW_MAP[name]) name = 'home';
         _aktifView = name;
+        document.body.setAttribute('data-gorunum', name);
 
         ALL_VIEW_ELS.forEach(function (id) {
             var el = document.getElementById(id); if (el) el.style.display = 'none';
@@ -55,12 +58,17 @@
         var lbl = document.getElementById('currentViewLabel');
         if (lbl) {
             if (name === 'home') { lbl.classList.remove('show'); lbl.innerHTML = ''; }
-            else { lbl.innerHTML = VIEW_MAP[name].icon + ' ' + VIEW_MAP[name].label; lbl.classList.add('show'); }
+            else { lbl.textContent = VIEW_MAP[name].label; lbl.classList.add('show'); }
         }
+
+        document.querySelectorAll('.ust-nav a').forEach(function (n) {
+            if (n.getAttribute('data-view') === name) n.setAttribute('aria-current', 'page'); else n.removeAttribute('aria-current');
+        });
 
         closeMenu();
         try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) { window.scrollTo(0, 0); }
         if (history.replaceState) { try { history.replaceState(null, '', '#' + name); } catch (e) {} }
+        haberVer('gorunum', { ad: name });
     }
 
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
@@ -437,79 +445,18 @@
         return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q + ' İstanbul');
     }
 
-    function gotoBugun(){
+    // Maç takvimini verilen günle aç (ana sayfa kullanır)
+    function gotoGun(tarih){
         showView('matches');
-        var b = bugunISO();
-        var hedef = MACLAR.some(function(m){ return m.tarih === b; }) ? b : null;
-        if (!hedef) {
-            var ileri = MACLAR.filter(function(m){ return m.tarih > b; }).map(function(m){ return m.tarih; }).sort();
-            hedef = ileri.length ? ileri[0] : null;
-        }
-        renderMaclar(null, hedef);
-        setTimeout(function(){
-            var el = document.querySelector('.mg-bugun') || document.querySelector('.mg-blok') || document.getElementById('macListesi');
-            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 60);
+        var d = document.getElementById('macTarihInput'); if (d) d.value = tarih;
+        macTarihSec(tarih);
     }
 
-    function renderBugunBanner(){
-        var box = document.getElementById('bugunBanner');
-        if (!box) return;
-
-        if (!document.getElementById('bugunStyle')) {
-            var bs = document.createElement('style');
-            bs.id = 'bugunStyle';
-            bs.textContent =
-                '.bugun-banner{max-width:900px;margin:0 auto 30px;background:linear-gradient(135deg,#1b1205,#1e293b);border:1px solid #ff5a1855;border-radius:18px;padding:18px 22px;box-shadow:0 12px 40px -14px #ff5a1840;}' +
-                '.bb-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-weight:900;font-size:0.92rem;color:#ffb98a;letter-spacing:0.3px;}' +
-                '.bb-dot{width:9px;height:9px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 4px #ff3b3033;animation:bbpulse 1.6s infinite;flex-shrink:0;}' +
-                '@keyframes bbpulse{0%,100%{opacity:1;}50%{opacity:0.35;}}' +
-                '.bb-count{margin-left:auto;font-size:0.75rem;font-weight:800;color:#fff;background:#ff5a18;padding:3px 11px;border-radius:20px;white-space:nowrap;}' +
-                '.bb-list{margin:14px 0 4px;display:flex;flex-direction:column;gap:9px;}' +
-                '.bb-mac{display:flex;align-items:center;gap:12px;font-size:0.86rem;color:#cbd5e1;min-width:0;}' +
-                '.bb-saat{font-weight:900;color:#ff7849;min-width:46px;flex-shrink:0;}' +
-                '.bb-vs{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}' +
-                '.bb-vs i{color:#64748b;font-style:normal;font-size:0.78rem;padding:0 5px;}' +
-                '.bb-kalan{font-size:0.78rem;color:#64748b;padding-left:58px;}' +
-                '.bb-btn{margin-top:14px;background:linear-gradient(135deg,#ff6322,#ff9248);color:#fff;border:none;border-radius:10px;padding:11px 20px;font-weight:800;font-size:0.9rem;cursor:pointer;transition:transform 0.15s,box-shadow 0.15s;}' +
-                '.bb-btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px -8px #ff5a1899;}' +
-                '.bb-bos-alt{margin:10px 0 2px;font-size:0.88rem;color:#94a3b8;}' +
-                '.bb-bos-alt b{color:#e2e8f0;}' +
-                '.bb-dot.bos{background:#475569;box-shadow:none;animation:none;}' +
-                '.bb-head.bos{color:#94a3b8;}' +
-                '.bb-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}';
-            document.head.appendChild(bs);
-        }
-
-        var bugun = bugunISO();
-        var bugunMac = MACLAR.filter(function(m){ return m.tarih === bugun; });
-
-        if (bugunMac.length) {
-            bugunMac.sort(function(a,b){ return a.saat.localeCompare(b.saat); });
-            var satirlar = bugunMac.slice(0, 4).map(function(m){
-                return '<div class="bb-mac"><span class="bb-saat">' + m.saat + '</span>' +
-                       '<span class="bb-vs">' + puanEsc(m.a) + ' <i>vs</i> ' + puanEsc(m.b) + '</span></div>';
-            }).join('');
-            var kalan = bugunMac.length > 4 ? '<div class="bb-kalan">+' + (bugunMac.length - 4) + ' maç daha</div>' : '';
-            box.innerHTML =
-                '<div class="bb-head"><span class="bb-dot"></span><span class="bb-title">BUGÜN · ' + bugunMac[0].gun + ', ' + bugunMac[0].td + '</span>' +
-                    '<span class="bb-count">' + bugunMac.length + ' maç</span></div>' +
-                '<div class="bb-list">' + satirlar + kalan + '</div>' +
-                '<button class="bb-btn" onclick="gotoBugun()">Bugünün maçlarını gör →</button>';
-            box.style.display = '';
-        } else {
-            var ileri = MACLAR.filter(function(m){ return m.tarih > bugun; }).map(function(m){ return m.tarih; }).sort();
-            if (ileri.length) {
-                var sm = MACLAR.filter(function(m){ return m.tarih === ileri[0]; })[0];
-                box.innerHTML =
-                    '<div class="bb-head bos"><span class="bb-dot bos"></span><span class="bb-title">Bugün planlanmış maç yok</span></div>' +
-                    '<div class="bb-bos-alt">Sıradaki maç günü: <b>' + sm.gun + ', ' + sm.td + '</b></div>' +
-                    '<button class="bb-btn" onclick="gotoBugun()">Takvime git →</button>';
-                box.style.display = '';
-            } else {
-                box.style.display = 'none';
-            }
-        }
+    // Ana sayfaya (home.js) veri değişikliklerini bildirir: maclar, tablolar, sonuclar, favoriler, gorunum
+    var _sonHaber = {}; // home.js geç yüklenirse kaçırdığı haberi buradan okur
+    function haberVer(ad, detay) {
+        _sonHaber[ad] = detay || {};
+        document.dispatchEvent(new CustomEvent('hoop:' + ad, { detail: detay || {} }));
     }
 
     var _sonRenderKat = null, _sonRenderTarih = null, _macCizildi = false;
@@ -679,9 +626,10 @@
     function yukleMaclar() {
         return fetch('data/matches.json', { cache: 'no-store' })
             .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-            .then(function (data) { MACLAR = Array.isArray(data) ? data : []; initKatFiltre(); renderBugunBanner(); renderFavoriBanner(); })
+            .then(function (data) { MACLAR = Array.isArray(data) ? data : []; initKatFiltre(); haberVer('maclar'); })
             .catch(function (e) {
                 console.error('matches.json yuklenemedi:', e);
+                haberVer('maclar', { hata: true });
                 var ml = document.getElementById('macListesi');
                 if (ml) {
                     ml.style.display = 'block';
@@ -1279,7 +1227,7 @@
 
         showView('takim');
         var lbl = document.getElementById('currentViewLabel');
-        if (lbl) { lbl.innerHTML = '👤 ' + puanEsc(takimAdi); lbl.classList.add('show'); }
+        if (lbl) { lbl.textContent = takimAdi; lbl.classList.add('show'); }
         try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) {}
     }
 
@@ -1308,7 +1256,7 @@
             btn.classList.toggle('ac', aktif);
             btn.innerHTML = aktif ? '★ Favorilerde' : '☆ Favorile';
         }
-        renderFavoriBanner();
+        haberVer('favoriler');
     }
 
     function buildFavStil() {
@@ -1318,51 +1266,12 @@
         s.textContent =
             '.tp-fav{flex-shrink:0;margin-left:auto;align-self:flex-start;background:rgba(255,77,5,0.1);border:1.5px solid rgba(255,77,5,0.4);color:#ffb98f;font-family:Inter,sans-serif;font-size:0.82rem;font-weight:700;padding:8px 14px;border-radius:50px;cursor:pointer;white-space:nowrap;transition:all 0.18s;-webkit-tap-highlight-color:transparent;}' +
             '.tp-fav:hover{border-color:#ff4d05;color:#fff;}' +
-            '.tp-fav.ac{background:#ff4d05;border-color:#ff4d05;color:#fff;box-shadow:0 6px 18px -6px rgba(255,77,5,0.6);}' +
-            '.fav-banner{max-width:900px;margin:0 auto 30px;background:linear-gradient(135deg,#101a2e,#1e293b);border:1px solid #334155;border-radius:18px;padding:16px 18px;}' +
-            '.fv-head{font-weight:900;font-size:0.95rem;color:#ffd9a3;margin-bottom:12px;letter-spacing:0.3px;}' +
-            '.fv-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:rgba(15,23,42,0.6);border:1px solid #1e293b;border-radius:12px;padding:11px 14px;margin-bottom:8px;cursor:pointer;font-family:Inter,sans-serif;transition:all 0.15s;-webkit-tap-highlight-color:transparent;}' +
-            '.fv-row:last-child{margin-bottom:0;}' +
-            '.fv-row:hover{border-color:#ff4d05;transform:translateX(2px);}' +
-            '.fv-ad{font-size:0.92rem;font-weight:800;color:#f1f5f9;flex-shrink:0;max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}' +
-            '.fv-mac{font-size:0.8rem;color:#cbd5e1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}' +
-            '.fv-bugun{color:#fff;background:#ff5a18;padding:1px 7px;border-radius:6px;font-size:0.68rem;font-weight:900;}' +
-            '.fv-yok{font-size:0.8rem;color:#64748b;}' +
-            '.fv-chev{margin-left:auto;color:#475569;font-size:1.2rem;flex-shrink:0;}' +
-            '@media(max-width:560px){.fv-ad{max-width:38%;font-size:0.84rem;}.fv-mac,.fv-yok{font-size:0.74rem;}}';
+            '.tp-fav.ac{background:#ff4d05;border-color:#ff4d05;color:#fff;box-shadow:0 6px 18px -6px rgba(255,77,5,0.6);}';
         document.head.appendChild(s);
     }
 
-    function renderFavoriBanner() {
-        var box = document.getElementById('favoriBanner');
-        if (!box) return;
-        var favs = favoriList();
-        if (!favs.length) { box.style.display = 'none'; box.innerHTML = ''; return; }
-        buildFavStil();
-        box.className = 'fav-banner';
-        var bugun = (typeof bugunISO === 'function') ? bugunISO() : '';
-        var rows = favs.map(function (ad) {
-            var q = normalizeText(ad);
-            var ileri = (MACLAR || []).filter(function (m) {
-                return (normalizeText(m.a).indexOf(q) !== -1 || normalizeText(m.b).indexOf(q) !== -1) && m.tarih >= bugun;
-            }).sort(function (a, b) { return (a.tarih + a.saat).localeCompare(b.tarih + b.saat); });
-            var mac = ileri[0], sat;
-            if (mac) {
-                var rakip = normalizeText(mac.a).indexOf(q) !== -1 ? mac.b : mac.a;
-                var ne = (mac.tarih === bugun) ? '<b class="fv-bugun">BUGÜN</b> ' : (puanEsc(mac.td) + ' · ');
-                sat = '<span class="fv-mac">' + ne + puanEsc(mac.saat) + ' · vs ' + takimLogoMiniHTML(rakip) + ' ' + puanEsc(rakip) + '</span>';
-            } else {
-                sat = '<span class="fv-yok">Yaklaşan maç yok</span>';
-            }
-            return '<button class="fv-row" onclick="showTakimProfil(\'' + takimAttr(ad) + '\')">' +
-                '<span class="fv-ad">⭐ ' + takimLogoMiniHTML(ad) + ' ' + puanEsc(ad) + '</span>' + sat + '<span class="fv-chev">›</span></button>';
-        }).join('');
-        box.innerHTML = '<div class="fv-head">⭐ Favori Takımların</div>' + rows;
-        box.style.display = '';
-    }
-
     // Puan durumu verisi data/standings.json'dan yuklenir (update_standings.py uretir)
-    fetch('data/standings.json', { cache: 'no-store' })
+    function yukleTablolar() { return fetch('data/standings.json', { cache: 'no-store' })
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(function (data) {
             STANDINGS = data || { ligler: [] };
@@ -1370,13 +1279,15 @@
             initPuanDurumu();
             // Maç listesi / favori banner STANDINGS'ten once cizilmis olabilir → logolar icin yeniden ciz
             if (_macCizildi) renderMaclar(_sonRenderKat, _sonRenderTarih);
-            renderFavoriBanner();
+            haberVer('tablolar');
         })
         .catch(function (e) {
             console.error('standings.json yuklenemedi:', e);
+            haberVer('tablolar', { hata: true });
             var ps = document.getElementById('puanSecilmedi'); if (ps) ps.style.display = 'none';
             var py = document.getElementById('puanYok'); if (py) py.style.display = 'block';
-        });
+        }); }
+    yukleTablolar();
 
     // Mac sonuclari (oynanmis, skorlu) data/results.json'dan yuklenir (update_results.py uretir)
     var RESULTS = [];
@@ -1385,6 +1296,7 @@
         .then(function (d) {
             RESULTS = Array.isArray(d) ? d : [];
             _FORM = null;
+            haberVer('sonuclar');
             // Puan durumu zaten cizildiyse formu gostermek icin mevcut ligi yeniden ciz
             if (secilenLigId != null && typeof selectLig === 'function') { try { selectLig(secilenLigId); } catch (e) {} }
             // Takim profili aciksa form bilgisini guncelle
