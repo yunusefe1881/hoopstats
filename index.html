@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <script>(function(){var d=document.documentElement,skip=false;try{skip=!/[?&]intro=1(&|$)/.test(location.search)&&sessionStorage.getItem("hoopIntroSeen")==="1"}catch(e){}try{if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)skip=true}catch(e){}d.classList.add(skip?"no-intro":"intro-on")})();</script>
     <title>HoopStats | Diyet, Antrenman ve Maç Takvimi</title>
+    <link rel="icon" type="image/png" href="images/logo-icon.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -19,7 +21,7 @@
         <svg class="hi-svg" id="hiSvg" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice"></svg>
         <div class="hi-smac" aria-hidden="true">SMAÇ!</div>
         <div class="hi-title">
-            <div class="hi-logo"><span class="a">Hoop</span>Stats</div>
+            <picture><source media="(orientation: landscape)" srcset="images/logo-header.png" width="456" height="180"><img class="hi-logo" src="images/logo.png" width="1000" height="614" alt="HoopStats"></picture>
             <div class="hi-sub">Diyetin, antrenmanın ve maç takvimin tek yerde.</div>
         </div>
         <button class="hi-skip" type="button" aria-label="Açılış animasyonunu geç">Geç</button>
@@ -27,7 +29,7 @@
 
 
     <header>
-        <div class="logo" onclick="showView('home')"><span class="logo-mark"><span class="logo-mark-icon">🏀</span></span><span class="logo-text"><span class="logo-accent">Hoop</span><span class="logo-rest">Stats</span></span><span class="view-label" id="currentViewLabel"></span></div>
+        <div class="logo" onclick="showView('home')"><img class="logo-img" src="images/logo-header.png" width="456" height="180" alt="HoopStats"><span class="view-label" id="currentViewLabel"></span></div>
         <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menüyü aç/kapat">
             <span></span><span></span><span></span>
         </button>
@@ -56,7 +58,7 @@
 
     <nav class="mob-menu" id="mobMenu" aria-label="Ana menü">
         <div class="drawer-head">
-            <span class="drawer-brand"><span class="logo-mark">🏀</span> Menü</span>
+            <span class="drawer-brand"><img class="drawer-logo" src="images/logo-icon.png" width="128" height="128" alt=""> Menü</span>
             <button class="drawer-x" onclick="closeMenu()" aria-label="Kapat">✕</button>
         </div>
         <div class="drawer-section-label">Keşfet</div>
@@ -1079,6 +1081,7 @@
     </section>
 
     <footer>
+        <img class="footer-logo" src="images/logo.png" width="1000" height="614" alt="HoopStats" loading="lazy">
         <p>&copy; 2024 IST-BASKEPORTAL | İstanbul Basketbol Altyapı Takip Sistemi</p>
         <p style="font-size: 0.8rem; color: #64748b; margin-top: 10px;">Veriler TBF İstanbul İl Temsilciliği kaynak alınarak hazırlanmıştır.</p>
         <p id="siteSurum" style="font-size: 0.72rem; color: #475569; margin-top: 8px;"></p>

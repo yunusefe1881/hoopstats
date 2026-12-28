@@ -50,17 +50,13 @@ html.intro-on { overflow: hidden; animation: hiUnlock 0s linear 9.5s forwards; }
     transition: opacity .6s ease, transform .6s cubic-bezier(.2, .8, .2, 1);
 }
 .hi-title.show { opacity: 1; transform: none; }
-.hi-logo, .hi-logo * {
-    font-family: var(--font-display, 'Space Grotesk', sans-serif);
-}
 .hi-logo {
-    font-weight: 700; font-size: clamp(2.7rem, 9.5vw, 5.4rem); line-height: 1;
-    letter-spacing: -.035em; text-shadow: 0 6px 30px rgba(0, 0, 0, .55);
+    display: block; margin: 0 auto; height: auto;
+    width: min(72vw, 400px, 52vh);
+    filter: drop-shadow(0 6px 18px rgba(0, 0, 0, .55));
 }
-.hi-logo .a {
-    background: var(--accent-grad, linear-gradient(135deg, #ff6322 0%, #ff9248 100%));
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-}
+/* Yatay ekranda logo oyuncunun ayaklarına binmesin */
+@media (orientation: landscape) { .hi-logo { width: min(72vw, 35vh); } }
 .hi-sub {
     margin-top: .7rem; font-size: clamp(.95rem, 2.7vw, 1.2rem); font-weight: 500;
     color: #c3cee0; text-shadow: 0 2px 14px rgba(0, 0, 0, .6);
