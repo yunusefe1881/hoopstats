@@ -116,7 +116,7 @@ def parse_league(league_id: int):
     """Bir lig icin gruplanmis puan durumunu sade sema olarak dondurur."""
     payload = fetch_json(API_URL.format(id=league_id))
     if not payload or not payload.get("isSuccess"):
-        return []
+        raise RuntimeError("API isSuccess=false dondu")
     gruplar = []
     for grup in payload.get("data") or []:
         takimlar = []
@@ -153,7 +153,16 @@ def main():
         sys.exit(1)
 
     ligler = sorted(ligler, key=lambda l: l.get("sira", 9999))
+    # API hatasinda ligin son bilinen tablosu korunur (dosya bos listeyle ezilmez).
+    eski = {}
+    if OUT_PATH.exists():
+        try:
+            onceki = json.loads(OUT_PATH.read_text(encoding="utf-8"))
+            eski = {l["leagueId"]: l for l in onceki.get("ligler") or []}
+        except (ValueError, KeyError, TypeError, AttributeError) as e:
+            print(f"  ! eski standings.json okunamadi ({e})", file=sys.stderr)
     out = []
+    hatali = 0
     for lig in ligler:
         lid = lig.get("leagueId")
         etiket = lig.get("etiket", str(lid))
@@ -161,6 +170,9 @@ def main():
             gruplar = parse_league(lid)
         except Exception as e:  # noqa: BLE001
             print(f"  ! {etiket} ({lid}): cekilemedi ({e})", file=sys.stderr)
+            hatali += 1
+            if lid in eski:
+                out.append(eski[lid])
             continue
         if not gruplar:
             print(f"  - {etiket} ({lid}): puan durumu yok/bos, atlaniyor")
@@ -168,6 +180,10 @@ def main():
         toplam = sum(len(g["takimlar"]) for g in gruplar)
         print(f"  - {etiket} ({lid}): {len(gruplar)} grup, {toplam} takim")
         out.append({"leagueId": lid, "etiket": etiket, "gruplar": gruplar})
+
+    if hatali == len(ligler):
+        print("HATA: hicbir lig cekilemedi; eski standings.json korunuyor.", file=sys.stderr)
+        sys.exit(1)
 
     result = {"guncelleme": date.today().isoformat(), "ligler": out}
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)

@@ -30,11 +30,21 @@ jobs:
       - name: Maç verilerini çek (TBF İstanbul)
         run: python scripts/update_matches.py
 
+      # TBF API'si erişimi engelleyebiliyor. Bu iki adım hata verse de maç programı
+      # kaydedilsin; scriptler hata durumunda eski veriyi korur.
       - name: Puan durumunu çek (TBF)
+        id: puan
+        continue-on-error: true
         run: python scripts/update_standings.py
 
       - name: Maç sonuçlarını çek (TBF, U10-U12)
+        id: sonuc
+        continue-on-error: true
         run: python scripts/update_results.py
+
+      - name: TBF API uyarısı
+        if: steps.puan.outcome == 'failure' || steps.sonuc.outcome == 'failure'
+        run: echo "::warning::TBF API verisi alınamadı (puan=${{ steps.puan.outcome }}, sonuç=${{ steps.sonuc.outcome }}). Eski veriler korundu."
 
       - name: Değişiklikleri commit et
         run: |

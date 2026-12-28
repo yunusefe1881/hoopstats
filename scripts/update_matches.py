@@ -172,6 +172,11 @@ def main():
         print(f"  - {title}: {len(matches)} mac")
         all_matches.extend(matches)
 
+    # Hicbir tablo okunamadiysa mevcut matches.json'u bos listeyle ezme.
+    if not all_matches:
+        print("HATA: hicbir haftadan mac okunamadi; eski matches.json korunuyor.", file=sys.stderr)
+        sys.exit(1)
+
     # "Bugun" daima Turkiye saatine (UTC+3, sabit) gore hesaplanir.
     # GitHub Actions calisanlari UTC'dir; 00:01 TR'de tetiklendiginde UTC hala
     # bir onceki gun olur, bu yuzden TR tarihini acikca kullaniyoruz.
