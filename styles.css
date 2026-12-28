@@ -92,8 +92,8 @@
         }
         .logo { cursor: pointer; }
         .logo-img {
-            height: 48px; width: auto; display: block; flex-shrink: 0;
-            margin: -6px 0; /* header yüksekliğini büyütmeden logoyu okunur tutar */
+            height: 54px; width: auto; display: block; flex-shrink: 0;
+            margin: -9px 0; /* header yüksekliğini büyütmeden logoyu okunur tutar */
             transition: transform .3s cubic-bezier(.2,.8,.2,1);
         }
         .logo:hover .logo-img { transform: scale(1.04); }
@@ -555,7 +555,7 @@
             #desktopNav { display: none; }
             .hamburger { display: flex; }
             .logo { font-size: 1.1rem; gap: 10px; }
-            .logo-img { height: 44px; }
+            .logo-img { height: 46px; margin: -5px 0; }
 
             .hero { height: 56vh; min-height: 380px; margin-top: 56px; }
             .hero h1 { padding: 0 6px; }

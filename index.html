@@ -10,8 +10,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="intro.css">
+    <link rel="stylesheet" href="styles.css?v=20261228">
+    <link rel="stylesheet" href="intro.css?v=20261228">
     <noscript><style>#introSplash{display:none!important}html.intro-on{overflow:auto!important}</style></noscript>
 </head>
 <body>
@@ -21,7 +21,7 @@
         <svg class="hi-svg" id="hiSvg" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice"></svg>
         <div class="hi-smac" aria-hidden="true">SMAÇ!</div>
         <div class="hi-title">
-            <picture><source media="(orientation: landscape)" srcset="images/logo-header.png" width="456" height="180"><img class="hi-logo" src="images/logo.png" width="1000" height="614" alt="HoopStats"></picture>
+            <picture><source media="(orientation: landscape)" srcset="images/logo-header.webp" width="280" height="111"><img class="hi-logo" src="images/logo.webp" width="270" height="166" alt="HoopStats"></picture>
             <div class="hi-sub">Diyetin, antrenmanın ve maç takvimin tek yerde.</div>
         </div>
         <button class="hi-skip" type="button" aria-label="Açılış animasyonunu geç">Geç</button>
@@ -29,7 +29,7 @@
 
 
     <header>
-        <div class="logo" onclick="showView('home')"><img class="logo-img" src="images/logo-header.png" width="456" height="180" alt="HoopStats"><span class="view-label" id="currentViewLabel"></span></div>
+        <div class="logo" onclick="showView('home')"><img class="logo-img" src="images/logo-header.webp" width="137" height="54" alt="HoopStats"><span class="view-label" id="currentViewLabel"></span></div>
         <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menüyü aç/kapat">
             <span></span><span></span><span></span>
         </button>
@@ -58,7 +58,7 @@
 
     <nav class="mob-menu" id="mobMenu" aria-label="Ana menü">
         <div class="drawer-head">
-            <span class="drawer-brand"><img class="drawer-logo" src="images/logo-icon.png" width="128" height="128" alt=""> Menü</span>
+            <span class="drawer-brand"><img class="drawer-logo" src="images/logo-icon.png" width="36" height="36" alt=""> Menü</span>
             <button class="drawer-x" onclick="closeMenu()" aria-label="Kapat">✕</button>
         </div>
         <div class="drawer-section-label">Keşfet</div>
@@ -1081,7 +1081,7 @@
     </section>
 
     <footer>
-        <img class="footer-logo" src="images/logo.png" width="1000" height="614" alt="HoopStats" loading="lazy">
+        <img class="footer-logo" src="images/logo.webp" width="170" height="104" alt="HoopStats" loading="lazy">
         <p>&copy; 2024 IST-BASKEPORTAL | İstanbul Basketbol Altyapı Takip Sistemi</p>
         <p style="font-size: 0.8rem; color: #64748b; margin-top: 10px;">Veriler TBF İstanbul İl Temsilciliği kaynak alınarak hazırlanmıştır.</p>
         <p id="siteSurum" style="font-size: 0.72rem; color: #475569; margin-top: 8px;"></p>
@@ -1249,7 +1249,7 @@
         </div>
     </div>
 
-    <script src="app.js"></script>
-    <script src="intro.js"></script>
+    <script src="app.js?v=20261228"></script>
+    <script src="intro.js?v=20261228"></script>
 </body>
 </html>
