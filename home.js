@@ -336,7 +336,8 @@
     // Maç saati söylerken ayniTakim'in bulanık eşleşmesi yetmez (Fenerbahçe ile Fenerbahçe Koleji karışır):
     // kulüp eki dışındaki bütün kelimeler ve (A)/(B) harfi aynı olmalı.
     function tamAyni(a, b) {
-        var x = takimKanon(a), y = takimKanon(b);
+        var x = takimKanon(a), y = takimKanon(b), p = kulupBul(a), q = kulupBul(b);
+        if (p && q) return p === q && (!y.grp || x.grp === y.grp); // harfsiz ad kulübün bütün takımları demek
         return x.n === y.n && x.grp === y.grp && (x.n ? Object.keys(x.toks).every(function (t) { return y.toks[t]; }) : a === b);
     }
     function siradakiMac(ad) {
@@ -362,6 +363,7 @@
     function dizinKur() {
         var gorulen = {}; dizin = [];
         function ekle(ad, bilgi) { var k = normalizeText(ad); if (!ad || gorulen[k]) return; gorulen[k] = 1; dizin.push({ ad: ad, k: k, bilgi: bilgi }); }
+        if (KULUPLER) KULUPLER.takimlar.forEach(function (t) { ekle(t.ad, kulupYaslari(t.ad)); });
         MACLAR.forEach(function (m) { ekle(m.a, kategori(m.kat)); ekle(m.b, kategori(m.kat)); });
         ((STANDINGS && STANDINGS.ligler) || []).forEach(function (l) { l.gruplar.forEach(function (g) { g.takimlar.forEach(function (t) { ekle(t.takim, l.etiket); }); }); });
     }
@@ -450,6 +452,7 @@
     var isle = {
         maclar: function (d) { dizin = null; durum.gun = null; maclariCiz(d.hata); favorileriCiz(); },
         tablolar: function (d) { dizin = null; tablolariCiz(d.hata); if (MACLAR.length) saatiCiz(); favorileriCiz(); sonuclariCiz(); },
+        kulupler: function (d) { if (d.hata) return; dizin = null; if (MACLAR.length) saatiCiz(); if (STANDINGS) tablolariCiz(); favorileriCiz(); },
         sonuclar: sonuclariCiz,
         favoriler: favorileriCiz,
         gorunum: function (d) { if (d.ad === 'home') yenidenOlc(); }

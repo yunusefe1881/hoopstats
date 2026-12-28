@@ -27,9 +27,10 @@
         diet:     { els: ['diet'],                   label: 'Beslenme' },
         calc:     { els: ['calc'],                   label: 'Hesaplayıcılar' },
         performans:{ els: ['performans'],            label: 'Performans' },
+        takimlar: { els: ['takimlar'],               label: 'Takımlar' },
         takim:    { els: ['takim'],                  label: 'Takım' }
     };
-    var ALL_VIEW_ELS = ['heroSection', 'homeHub', 'matches', 'standings', 'training', 'diet', 'calc', 'performans', 'takim'];
+    var ALL_VIEW_ELS = ['heroSection', 'homeHub', 'matches', 'standings', 'training', 'diet', 'calc', 'performans', 'takimlar', 'takim'];
     var _aktifView = 'home';
 
     function showView(name, ev) {
@@ -1043,6 +1044,8 @@
     function takimLogoBul(takimAdi) {
         var anahtar = String(takimAdi == null ? '' : takimAdi);
         if (anahtar in _logoMemo) return _logoMemo[anahtar];
+        var kulup = kulupBul(takimAdi);
+        if (kulup) return (_logoMemo[anahtar] = kulup.logo || '');
         var sonuc = '';
         var ligler = (STANDINGS && STANDINGS.ligler) || [];
         bul: for (var i = 0; i < ligler.length; i++) {
@@ -1142,7 +1145,7 @@
         var favAktif = favoriVar(takimAdi);
         var favBtn = '<button id="tpFavBtn" class="tp-fav' + (favAktif ? ' ac' : '') + '" data-ad="' + puanEsc(takimAdi) + '" onclick="favoriToggle(\'' + takimAttr(takimAdi) + '\')">' + (favAktif ? '★ Favorilerde' : '☆ Favorile') + '</button>';
         bas.innerHTML = logoHtml + '<div style="min-width:0;flex:1;"><div class="tp-ad">' + puanEsc(takimAdi) + '</div>' +
-            '<div class="tp-alt">İstanbul Altyapı Basketbol</div></div>' + favBtn;
+            '<div class="tp-alt">' + puanEsc(kulupYaslari(takimAdi)) + '</div></div>' + favBtn;
 
         // --- son sonuclari (oynanmis, skorlu) ---
         var sonucEl = document.getElementById('takimSonuc');
@@ -1361,12 +1364,42 @@
         _kanonMemo[key] = res;
         return res;
     }
+    // ===== KULÜP LİSTESİ (data/teams.json, scripts/update_teams.py) =====
+    var KULUPLER = null, _kulupDizin = {};
+    function kulupAnahtar(ad) {
+        return normalizeText(String(ad == null ? '' : ad)).replace(/\(\s*[A-Z]?\d?\s*\)/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+    function kulupBul(ad) { return _kulupDizin[kulupAnahtar(ad)] || null; }
+    function yukleKulupler() {
+        return fetch('data/teams.json', { cache: 'no-store' })
+            .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+            .then(function (d) {
+                KULUPLER = d; _kulupDizin = {}; _logoMemo = {};
+                d.takimlar.forEach(function (t) { t.yazim.concat(t.ad).forEach(function (y) { _kulupDizin[kulupAnahtar(y)] = t; }); });
+                haberVer('kulupler', {});
+            })
+            .catch(function (e) { console.error('teams.json yuklenemedi:', e); haberVer('kulupler', { hata: true }); });
+    }
+    yukleKulupler();
+    // "2026-27 sezonu: Erkek U12, U14; Kız U16"
+    function kulupYaslari(ad) {
+        var t = kulupBul(ad); if (!t) return 'İstanbul Altyapı Basketbol';
+        var k = t.bu || t.once, sezon = (t.bu ? KULUPLER.sezon : KULUPLER.onceki).replace(/-(\d\d)(\d\d)$/, '-$2');
+        return sezon + ' sezonu: ' + [['E', 'Erkek '], ['K', 'Kız ']].map(function (c) {
+            var y = Object.keys(k).filter(function (x) { return x[3] === c[0]; }).map(function (x) { return x.slice(0, 3); });
+            return y.length ? c[1] + y.join(', ') : '';
+        }).filter(Boolean).join('; ');
+    }
+
     // İki ad aynı kulübü mü gösteriyor? Yanlış eşleşme boş profilden kötü olduğu
     // için eşik muhafazakar (0.5) ve grup harfleri çelişirse asla eşleşmez.
     function ayniTakim(a, b) {
         var ka = takimKanon(a), kb = takimKanon(b);
         if (!ka.n || !kb.n) return false;
         if (ka.grp && kb.grp && ka.grp !== kb.grp) return false;
+        // İki ad da kulüp listesindeyse tahmine gerek yok (Fenerbahçe / Fenerbahçe Koleji karışmasın)
+        var x = kulupBul(a), y = kulupBul(b);
+        if (x && y) return x === y;
         var inter = 0, t;
         for (t in ka.toks) { if (kb.toks[t]) inter++; }
         if (!inter) return false;

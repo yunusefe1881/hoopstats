@@ -354,3 +354,49 @@ footer { background: var(--saha-koyu); }
     .hm-taktik-cizgi { display: none; }
     .hm-ara { margin-top: 12px; }
 }
+
+/* ---------- takımlar ---------- */
+.hm#takimlar { margin-top: 64px; padding: clamp(28px, 4vw, 56px) 0 clamp(56px, 7vw, 96px); }
+.hm#takimlar h2 { font-size: clamp(2.2rem, 4.6vw, 3.8rem); font-weight: 800; font-stretch: 116%; line-height: 1; }
+.tk-ust > p { margin: 12px 0 24px; max-width: 62ch; color: var(--soluk); }
+.tk-suz { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+.tk-ara { display: flex; align-items: center; gap: 12px; flex: 1 1 300px; max-width: 440px; height: 54px; padding: 0 16px; border-radius: 8px; background: var(--cizgi); color: #31545b; }
+.tk-ara:focus-within { outline: 3px solid var(--top); outline-offset: 3px; }
+.hm .tk-ara input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; color: var(--saha-koyu); font-size: 1.08rem; font-weight: 550; color-scheme: light; }
+.hm .tk-ara input::placeholder { color: #31545b; }
+.tk-grup { display: flex; gap: 6px; }
+.tk-grup button { min-width: 48px; min-height: 44px; padding: 0 12px; border: 1.5px solid var(--hat); border-radius: 8px; background: none; font-weight: 650; font-stretch: 90%; transition: background .2s; }
+.tk-grup button:hover { background: var(--boya); }
+.hm .tk-grup button[aria-pressed="true"] { background: var(--top); border-color: var(--top); color: var(--top-koyu); }
+.tk-sayi { margin-top: 20px; font-weight: 600; }
+.tk-harfler { position: sticky; top: 64px; z-index: 5; display: flex; overflow-x: auto; scrollbar-width: none; margin-top: 8px; padding: 4px 0; background: var(--saha); border-bottom: 1px solid var(--hat); }
+.tk-harfler:empty { display: none; }
+.tk-harfler::-webkit-scrollbar { display: none; }
+.tk-harfler button { flex: 1 0 auto; min-width: 32px; min-height: 44px; padding: 0 6px; border: 0; background: none; color: var(--soluk); font-weight: 700; }
+.tk-harfler button:hover { color: var(--top); }
+.hm .tk-harf, .hm .tk-once { padding: 28px 0 0; scroll-margin-top: 110px; }
+.hm .tk-harf h3 { font-size: 1.5rem; font-weight: 800; color: var(--parke); }
+.hm .tk-once { margin-top: 48px; border-top: 2.5px solid rgba(238, 245, 242, .5); }
+.hm .tk-once h3 { font-size: 1.6rem; font-stretch: 108%; }
+.tk-once p { margin: 6px 0 8px; max-width: 62ch; color: var(--soluk); }
+.hm .tk-harf ul, .hm .tk-once ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 0 32px; margin: 8px 0 0; padding: 0; }
+.tk-harf li, .tk-once li { border-top: 1px solid var(--hat); }
+.tk-kulup { display: flex; align-items: flex-start; gap: 14px; width: 100%; height: 100%; min-height: 84px; padding: 12px 8px; border: 0; background: none; text-align: left; transition: background .15s; }
+.tk-kulup:hover { background: var(--boya); }
+.hm .tk-kulup:focus-visible { outline-offset: -3px; }
+.tk-kulup .hm-logo { width: 44px; height: 44px; }
+.tk-bilgi { min-width: 0; }
+.tk-bilgi b { display: block; margin-bottom: 6px; font-weight: 650; font-stretch: 88%; line-height: 1.2; overflow-wrap: anywhere; }
+.tk-serit { display: flex; align-items: center; gap: 3px; margin-top: 3px; font-size: .8rem; }
+.tk-cins { width: 3.1em; color: var(--soluk); }
+.tk-serit i { position: relative; display: grid; place-items: center; width: 27px; height: 20px; border-radius: 4px; font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tk-serit i:not(.var)::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--hat); }
+.tk-serit .var { background: #1f6472; }
+.tk-serit .sec { background: var(--top); color: var(--top-koyu); }
+.tk-gizli { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 700px) {
+    .hm#takimlar { padding-top: 22px; }
+    .tk-ara { max-width: none; flex-basis: 100%; }
+    .tk-grup { flex: 1 1 100%; }
+    .tk-grup button { flex: 1; min-width: 0; padding: 0 4px; }
+}

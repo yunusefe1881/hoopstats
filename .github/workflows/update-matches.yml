@@ -37,6 +37,11 @@ jobs:
         continue-on-error: true
         run: python scripts/update_standings.py
 
+      - name: Takım listesini güncelle (TBF İstanbul programı)
+        id: takim
+        continue-on-error: true
+        run: python scripts/update_teams.py
+
       - name: Maç sonuçlarını çek (TBF, U10-U12)
         id: sonuc
         continue-on-error: true
@@ -46,11 +51,15 @@ jobs:
         if: steps.puan.outcome == 'failure' || steps.sonuc.outcome == 'failure'
         run: echo "::warning::TBF API verisi alınamadı (puan=${{ steps.puan.outcome }}, sonuç=${{ steps.sonuc.outcome }}). Eski veriler korundu."
 
+      - name: Takım listesi uyarısı
+        if: steps.takim.outcome == 'failure'
+        run: echo "::warning::Takım listesi güncellenemedi. Eski liste korundu."
+
       - name: Değişiklikleri commit et
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/matches.json data/standings.json data/results.json data/logos
+          git add data/matches.json data/standings.json data/results.json data/teams.json data/logos
           if git diff --cached --quiet; then
             echo "Değişiklik yok — commit atlanıyor."
           else
