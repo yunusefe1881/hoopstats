@@ -654,7 +654,6 @@
 
     // ===== PUAN DURUMU =====
     var STANDINGS = null;
-    var secilenLigId = null;
 
     function puanEsc(s) {
         return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
@@ -667,54 +666,13 @@
         var s = document.createElement('style');
         s.id = 'puanSt';
         s.textContent =
-            '.puan-lig-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:50px;border:1.5px solid #2c6672;background:transparent;color:#a3c2c5;font-family:Inter,sans-serif;font-size:0.9rem;font-weight:600;cursor:pointer;transition:all 0.18s;}' +
-            '.puan-lig-btn:hover{border-color:#ff7a2f;color:#eef5f2;transform:translateY(-2px);}' +
-            '.puan-lig-btn.aktif{background:#ff7a2f;border-color:#ff7a2f;color:#1f0e04;box-shadow:0 6px 18px -6px rgba(255, 122, 47,0.6);}' +
             /* ---- arama ---- */
-            '.puan-arama{width:100%;padding:15px 48px 15px 50px;background:#134a55;border:1.5px solid #2c6672;border-radius:50px;color:#eef5f2;font-size:0.95rem;font-family:Inter,sans-serif;outline:none;transition:border-color 0.2s,box-shadow 0.2s;}' +
-            '.puan-arama:focus{border-color:#ff7a2f;box-shadow:0 0 0 3px rgba(255, 122, 47,0.15);}' +
-            '.puan-arama::placeholder{color:#a3c2c5;}' +
-            '.puan-arama-sil{display:none;position:absolute;right:16px;top:50%;transform:translateY(-50%);background:none;border:none;color:#a3c2c5;font-size:1.1rem;cursor:pointer;line-height:1;padding:6px;border-radius:50%;transition:color 0.2s;}' +
-            '.puan-arama-sil:hover{color:#ff7a2f;}' +
             /* ---- breadcrumb (arama sonucu) ---- */
             '.puan-bread{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:0.8rem;font-weight:700;color:#a3c2c5;margin-bottom:14px;}' +
             '.puan-bread .pb-lig{color:#ffc49b;background:rgba(255, 122, 47,0.12);border:1px solid rgba(255, 122, 47,0.3);padding:3px 11px;border-radius:50px;}' +
             '.puan-bread .pb-sep{color:#a3c2c5;}' +
-            '.puan-arama-bos{text-align:center;padding:48px 20px;color:#a3c2c5;}' +
-            '.puan-arama-bos .pab-ico{font-size:2.6rem;margin-bottom:12px;}' +
-            '.puan-arama-bos b{display:block;color:#a3c2c5;font-size:1rem;margin-bottom:5px;}' +
+            '.puan-bread .pb-eski{margin-left:auto;color:#e6b978;font-weight:600;}' +
             /* ---- akordeon ---- */
-            '.puan-tier-lbl{font-size:0.72rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#ff9457;margin:22px 4px 12px;display:flex;align-items:center;gap:9px;}' +
-            '.puan-tier-lbl::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255, 122, 47,0.35),transparent);}' +
-            '.puan-tier-lbl:first-child{margin-top:0;}' +
-            '.puan-kont-lbl{font-size:0.68rem;font-weight:800;letter-spacing:0.9px;text-transform:uppercase;margin:14px 4px 7px;display:flex;align-items:center;gap:8px;}' +
-            '.puan-kont-lbl::after{content:"";flex:1;height:1px;}' +
-            '.puan-kont-lbl:first-child{margin-top:0;}' +
-            '.puan-kont-asya{color:#8fd0da;}' +
-            '.puan-kont-asya::after{background:linear-gradient(90deg,rgba(143, 208, 218,0.4),transparent);}' +
-            '.puan-kont-avrupa{color:#7ddba3;}' +
-            '.puan-kont-avrupa::after{background:linear-gradient(90deg,rgba(125, 219, 163,0.4),transparent);}' +
-            '.pa-blok{margin-bottom:9px;border-radius:14px;overflow:hidden;border:1px solid #134a55;background:#0b2e36;}' +
-            '.pa-hdr{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;cursor:pointer;user-select:none;background:#134a55;transition:background 0.15s;}' +
-            '.pa-hdr:hover{background:#134a55;}' +
-            '.pa-hsol{display:flex;align-items:center;gap:13px;min-width:0;}' +
-            '.pa-bar{width:3px;border-radius:2px;height:34px;flex-shrink:0;background:#ff7a2f;}' +
-            '.pa-ad{font-size:0.95rem;font-weight:800;color:#eef5f2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}' +
-            '.pa-alt{font-size:0.74rem;color:#a3c2c5;margin-top:2px;}' +
-            '.pa-chev{font-size:0.8rem;color:#a3c2c5;transition:transform 0.22s;flex-shrink:0;margin-left:10px;}' +
-            '.pa-chev.ac{transform:rotate(180deg);}' +
-            '.pa-body{display:none;background:#0b2e36;overflow-x:auto;padding:6px 14px 12px;}' +
-            '.pa-body.ac{display:block;}' +
-            '.puan-chip-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-bottom:12px;}' +
-            '.puan-chip-row:empty{display:none;margin:0;}' +
-            '.puan-chip-lbl{font-size:0.7rem;font-weight:800;letter-spacing:0.6px;text-transform:uppercase;color:#a3c2c5;margin-right:3px;}' +
-            '.puan-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:50px;border:1px solid #134a55;background:#0b2e36;color:#a3c2c5;font-family:Inter,sans-serif;font-size:0.82rem;font-weight:700;cursor:pointer;transition:all 0.16s;-webkit-tap-highlight-color:transparent;white-space:nowrap;}' +
-            '.puan-chip:hover{border-color:#ff7a2f;color:#eef5f2;}' +
-            '.puan-chip:active{transform:scale(0.95);}' +
-            '.puan-chip.aktif{background:rgba(255, 122, 47,0.15);border-color:#ff7a2f;color:#ffc49b;}' +
-            '.puan-chip .pc-say{font-size:0.68rem;font-weight:600;color:#a3c2c5;background:rgba(163, 194, 197,0.12);padding:1px 7px;border-radius:50px;}' +
-            '.puan-chip.aktif .pc-say{color:#ffc49b;background:rgba(255, 122, 47,0.18);}' +
-            '@media(max-width:560px){.puan-chip-row{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;-webkit-overflow-scrolling:touch;padding-bottom:5px;margin-bottom:10px;}.puan-chip-row::-webkit-scrollbar{height:0;}.puan-chip{flex:0 0 auto;}.puan-chip-lbl{position:sticky;left:0;background:linear-gradient(90deg,#0b2e36 70%,transparent);padding-right:6px;}}' +
             '.puan-grup-kart{background:#0b2e36;border:1px solid #134a55;border-radius:16px;padding:18px 18px 10px;margin-bottom:22px;overflow-x:auto;}' +
             '.puan-grup-baslik{font-size:0.95rem;font-weight:800;color:#eef5f2;margin-bottom:14px;display:flex;align-items:center;gap:8px;}' +
             '.puan-grup-baslik .pg-hafta{font-size:0.7rem;font-weight:600;color:#a3c2c5;margin-left:auto;}' +
@@ -753,72 +711,37 @@
                 '.puan-takim img,.puan-logo-fb{width:18px;height:18px;font-size:0.6rem;}' +
                 '.puan-grup-kart{padding:12px 10px 6px;}' +
                 '.puan-grup-baslik{font-size:0.85rem;}' +
-                '.puan-lig-btn{padding:9px 14px;font-size:0.82rem;}' +
-                '.pa-hdr{padding:12px 14px;}' +
-                '.pa-ad{font-size:0.88rem;}' +
-                '.pa-body{padding:4px 10px 10px;}' +
-                '.puan-arama{padding:13px 44px 13px 46px;font-size:0.9rem;}' +
                 '.pf-dot{width:6px;height:6px;}.puan-form{gap:2px;}' +
             '}';
         document.head.appendChild(s);
     }
 
+    // Tablo sayfasını puan.js çizer; burada yalnızca alt bilgideki veri tarihi güncellenir
     function initPuanDurumu() {
-        buildPuanStil();
-        // Aramayi JS ile bagla (inline oninput bazi mobil tarayicilarda tetiklenmeyebilir)
-        var aramaInp = document.getElementById('puanAramaInput');
-        if (aramaInp && !aramaInp._bagli) {
-            aramaInp._bagli = true;
-            aramaInp.addEventListener('input', function () { puanTakimArama(aramaInp.value); });
-            var silBtn = document.getElementById('puanAramaSil');
-            if (silBtn) silBtn.addEventListener('click', puanAramaTemizle);
-        }
-        var sec = document.getElementById('puanLigSecici');
-        var ligler = (STANDINGS && STANDINGS.ligler) || [];
-        var gun = document.getElementById('puanGuncelleme');
-        if (gun) gun.textContent = (STANDINGS && STANDINGS.guncelleme) ? ('Son güncelleme: ' + STANDINGS.guncelleme) : '';
         var surum = document.getElementById('siteSurum');
-        if (surum) surum.textContent = 'Sürüm 2026.06.14' + ((STANDINGS && STANDINGS.guncelleme) ? (' · Veri ' + STANDINGS.guncelleme) : '');
-        sec.innerHTML = '';
-        if (!ligler.length) {
-            document.getElementById('puanSecilmedi').style.display = 'none';
-            var py = document.getElementById('puanYok');
-            py.style.display = 'block';
-            py.textContent = 'Şu an gösterilecek puan durumu yok.';
-            return;
-        }
-        ligler.forEach(function (lig) {
-            var b = document.createElement('button');
-            b.className = 'puan-lig-btn';
-            b.id = 'puanLig_' + lig.leagueId;
-            b.innerHTML = '📊 ' + puanEsc(lig.etiket);
-            b.onclick = (function (id) { return function () { selectLig(id); }; })(lig.leagueId);
-            sec.appendChild(b);
-        });
-        selectLig(ligler[0].leagueId);
+        if (surum) surum.textContent = 'Sürüm 2026.12.29' + ((STANDINGS && STANDINGS.guncelleme) ? ', veri ' + STANDINGS.guncelleme.split('-').reverse().join('.') : '');
     }
 
-    function selectLig(leagueId) {
-        secilenLigId = leagueId;
-        document.querySelectorAll('.puan-lig-btn').forEach(function (b) {
-            b.classList.toggle('aktif', b.id === 'puanLig_' + leagueId);
-        });
-        var lig = ((STANDINGS && STANDINGS.ligler) || []).filter(function (l) { return l.leagueId === leagueId; })[0];
-        document.getElementById('puanSecilmedi').style.display = 'none';
-        var py = document.getElementById('puanYok'); py.style.display = 'none';
-        var tiers = puanBuildTiers(lig);
-        if (!tiers.length) {
-            document.getElementById('puanAkordeon').innerHTML = '';
-            py.style.display = 'block';
-            py.textContent = 'Bu lig için henüz puan durumu yok.';
-            return;
-        }
-        renderAkordeon(tiers);
+    function ligBulId(id) {
+        return ((STANDINGS && STANDINGS.ligler) || []).filter(function (l) { return l.leagueId === id; })[0] || null;
     }
+    function puanSonSezon() {
+        return ((STANDINGS && STANDINGS.ligler) || []).map(function (l) { return l.sezon || ''; }).sort().pop() || '';
+    }
+    function sezonKisa(s) { return String(s || '').replace(/-(\d\d)(\d\d)$/, '-$2'); }
+    // Eski sezonun tablosu yeni sezonla karışmasın: arama ve takım sayfasında yanında sezonu yazar
+    function puanEskiEtiket(lig) {
+        return lig.sezon && lig.sezon !== puanSonSezon()
+            ? '<span class="pb-eski">' + puanEsc(sezonKisa(lig.sezon)) + ' sezonu</span>' : '';
+    }
+    function yeniSezonOnce(a, b) { return String(b.lig.sezon || '').localeCompare(String(a.lig.sezon || '')); }
 
     // "ERKEKLER U10C LİGİ ASYA F GRUBU" -> { tier:'U10C', sub:'ASYA F', kontinent:'ASYA' }
-    function puanParcaGrup(rawName) {
+    // "C LİGİ ASYA 1. GRUP GRUBU" + "U14 Erkekler" -> { tier:'U14C', sub:'ASYA 1', kontinent:'ASYA' }
+    function puanParcaGrup(rawName, etiket) {
         var name = (rawName || '').toUpperCase().replace(/\s+/g, ' ').trim();
+        var yas = String(etiket || '').split(' ')[0];
+        if (yas && !/U\d/.test(name)) name = name.replace(/^([A-C]) L[İI]G[İI]/, yas + '$1 LİGİ');
         var m = name.match(/U\d{1,2}[A-Z]?/);
         var tier = m ? m[0] : '';
         var sub = name
@@ -826,7 +749,7 @@
             .replace(/L[İI]G[İI]?/g, '')
             .replace(/GRUBU|GRUP/g, '')
             .replace(/U\d{1,2}[A-Z]?/, '')
-            .replace(/\s+/g, ' ').trim();
+            .replace(/\s+/g, ' ').trim().replace(/\.$/, '');
         if (!tier) tier = sub || name;
         var kontinent = /\bASYA\b/.test(sub) ? 'ASYA' : /\bAVRUPA\b/.test(sub) ? 'AVRUPA' : '';
         return { tier: tier, sub: sub, kontinent: kontinent };
@@ -836,109 +759,23 @@
     function puanBuildTiers(lig) {
         var tiers = [], idx = {};
         ((lig && lig.gruplar) || []).forEach(function (g) {
-            var p = puanParcaGrup(g.grup);
+            var p = puanParcaGrup(g.grup, lig.etiket);
             if (!(p.tier in idx)) { idx[p.tier] = tiers.length; tiers.push({ tier: p.tier, gruplar: [] }); }
             tiers[idx[p.tier]].gruplar.push({ sub: p.sub, kontinent: p.kontinent, veri: g });
         });
         tiers.forEach(function (t) {
-            t.gruplar.sort(function (a, b) { return a.sub.localeCompare(b.sub, 'tr'); });
+            // Üst aşama (final, klasman) önce, sonra gruplar; "ASYA 2" < "ASYA 10"
+            var asama = function (g) { return /^F[İI]NAL GRUBU$|^F[İI]NAL$/.test(g.sub) ? 0 : g.sub === 'KLASMAN' ? 1 : 2; };
+            t.gruplar.sort(function (a, b) { return asama(a) - asama(b) || a.sub.localeCompare(b.sub, 'tr', { numeric: true }); });
         });
+        tiers.sort(function (a, b) { return a.tier.localeCompare(b.tier, 'tr'); });
         return tiers;
-    }
-
-    // Lig akordeonunu kur: tier'lar bölüm başlığı, her grup katlanır kart.
-    function renderAkordeon(tiers) {
-        var wrap = document.getElementById('puanAkordeon');
-        wrap.innerHTML = '';
-        var cokTier = tiers.length > 1;
-        var ilkAcildi = false;
-
-        var KONT_SIRALAMA = ['ASYA', 'AVRUPA', ''];
-        var KONT_CFG = {
-            'ASYA':   { cls: 'puan-kont-asya',   lbl: '🌏 Asya Grubu',   bar: '#8fd0da', ico: '🌏' },
-            'AVRUPA': { cls: 'puan-kont-avrupa',  lbl: '🌍 Avrupa Grubu', bar: '#7ddba3', ico: '🌍' },
-            '':       { cls: '',                  lbl: '',                bar: '#ff7a2f', ico: '🏆' }
-        };
-
-        tiers.forEach(function (t) {
-            if (cokTier) {
-                var lbl = document.createElement('div');
-                lbl.className = 'puan-tier-lbl';
-                lbl.textContent = t.tier + ' Ligi';
-                wrap.appendChild(lbl);
-            }
-
-            // Kıtaya göre grupla
-            var kontMap = {};
-            t.gruplar.forEach(function (g) {
-                var k = g.kontinent || '';
-                if (!kontMap[k]) kontMap[k] = [];
-                kontMap[k].push(g);
-            });
-            var cokKont = (kontMap['ASYA'] && kontMap['AVRUPA']);
-
-            KONT_SIRALAMA.forEach(function (k) {
-                if (!kontMap[k] || !kontMap[k].length) return;
-                var cfg = KONT_CFG[k];
-
-                if (cokKont && k !== '') {
-                    var kLbl = document.createElement('div');
-                    kLbl.className = 'puan-kont-lbl ' + cfg.cls;
-                    kLbl.textContent = cfg.lbl;
-                    wrap.appendChild(kLbl);
-                }
-
-                kontMap[k].forEach(function (g) {
-                    var grup = g.veri;
-                    var n = (grup.takimlar || []).length;
-                    var rawSub = (g.sub || '').trim();
-                    var basAd = !rawSub
-                        ? (t.tier + ' Ligi')
-                        : /^[A-Z]$/.test(rawSub)
-                            ? (rawSub + ' Grubu')
-                            : (cokKont && rawSub === g.kontinent)
-                                ? (t.tier + ' Ligi')
-                                : rawSub;
-
-                    var blok = document.createElement('div');
-                    blok.className = 'pa-blok';
-
-                    var hdr = document.createElement('div');
-                    hdr.className = 'pa-hdr';
-                    hdr.innerHTML =
-                        '<div class="pa-hsol">' +
-                            '<span class="pa-bar" style="background:' + cfg.bar + '"></span>' +
-                            '<div><div class="pa-ad">' + cfg.ico + ' ' + puanEsc(basAd) + '</div>' +
-                            '<div class="pa-alt">' + (grup.hafta ? grup.hafta + '. hafta · ' : '') + n + ' takım</div></div>' +
-                        '</div>' +
-                        '<span class="pa-chev">▼</span>';
-
-                    var body = document.createElement('div');
-                    body.className = 'pa-body';
-                    body.innerHTML = puanTabloHTML(grup, {});
-
-                    hdr.onclick = function () {
-                        body.classList.toggle('ac');
-                        hdr.querySelector('.pa-chev').classList.toggle('ac');
-                    };
-
-                    blok.appendChild(hdr);
-                    blok.appendChild(body);
-                    wrap.appendChild(blok);
-
-                    if (!ilkAcildi) {
-                        body.classList.add('ac');
-                        hdr.querySelector('.pa-chev').classList.add('ac');
-                        ilkAcildi = true;
-                    }
-                });
-            });
-        });
     }
 
     // Takım logosu: yoksa baş-harf rozeti
     function puanLogoHTML(t) {
-        if (t.logo) return '<img src="' + puanEsc(t.logo) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">';
+        var logo = t.logo || takimLogoBul(t.takim); // API logosu yoksa kulüp listesindeki logo
+        if (logo) return '<img src="' + puanEsc(logo) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">';
         var harf = puanEsc(((t.takim || '?').trim().charAt(0) || '?').toUpperCase());
         return '<span class="puan-logo-fb">' + harf + '</span>';
     }
@@ -968,68 +805,6 @@
         });
         html += '</tbody></table>';
         return html;
-    }
-
-    // Takım arama: tüm ligler/gruplar taranır, eşleşen takımın tablosu vurgulu açılır
-    function puanTakimArama(val) {
-        var sil = document.getElementById('puanAramaSil');
-        var sonuc = document.getElementById('puanAramaSonuc');
-        var gozat = document.getElementById('puanGozat');
-        var py = document.getElementById('puanYok');
-
-        if (!val || val.trim().length < 2) { puanAramaTemizle(); return; }
-
-        sil.style.display = 'block';
-        gozat.style.display = 'none';
-        if (py) py.style.display = 'none';
-        sonuc.style.display = 'block';
-
-        var q = normalizeText(val.trim());
-        var ligler = (STANDINGS && STANDINGS.ligler) || [];
-        var bulunan = [];
-        ligler.forEach(function (lig) {
-            (lig.gruplar || []).forEach(function (grup) {
-                var hlSet = {}, eslesti = false;
-                (grup.takimlar || []).forEach(function (t) {
-                    if (normalizeText(t.takim).indexOf(q) !== -1) { hlSet[normalizeText(t.takim)] = true; eslesti = true; }
-                });
-                if (eslesti) {
-                    var p = puanParcaGrup(grup.grup);
-                    bulunan.push({ lig: lig, tier: p.tier, sub: p.sub, grup: grup, hl: hlSet });
-                }
-            });
-        });
-
-        if (!bulunan.length) {
-            sonuc.innerHTML = '<div class="puan-arama-bos"><div class="pab-ico">🔍</div>' +
-                '<b>Eşleşen takım bulunamadı</b>' +
-                '<div>"' + puanEsc(val) + '" için sonuç yok — farklı bir takım adı deneyin</div></div>';
-            return;
-        }
-
-        var KAP = 24;
-        var fazla = bulunan.length - KAP;
-        if (fazla > 0) bulunan = bulunan.slice(0, KAP);
-
-        var html = '';
-        bulunan.forEach(function (b) {
-            var bread = '<div class="puan-bread"><span class="pb-lig">' + puanEsc(b.lig.etiket) + '</span>' +
-                (b.tier ? '<span class="pb-sep">›</span>' + puanEsc(b.tier) : '') +
-                (b.sub ? '<span class="pb-sep">›</span>' + puanEsc(b.sub) : '') + '</div>';
-            html += '<div class="puan-grup-kart">' + bread + puanTabloHTML(b.grup, { highlightSet: b.hl }) + '</div>';
-        });
-        if (fazla > 0) html += '<p class="calc-note">+' + fazla + ' grup daha — aramayı daraltın.</p>';
-        sonuc.innerHTML = html;
-
-        var ilk = sonuc.querySelector('tr.vurgu');
-        if (ilk && ilk.scrollIntoView) { try { ilk.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }
-    }
-
-    function puanAramaTemizle() {
-        var inp = document.getElementById('puanAramaInput'); if (inp) inp.value = '';
-        var sil = document.getElementById('puanAramaSil'); if (sil) sil.style.display = 'none';
-        var sonuc = document.getElementById('puanAramaSonuc'); if (sonuc) { sonuc.style.display = 'none'; sonuc.innerHTML = ''; }
-        var gozat = document.getElementById('puanGozat'); if (gozat) gozat.style.display = '';
     }
 
     // ===== TAKIM PROFILI =====
@@ -1185,19 +960,20 @@
                 (grup.takimlar || []).forEach(function (t) {
                     if (ayniTakim(t.takim, takimAdi)) { hlSet[normalizeText(t.takim)] = true; has = true; }
                 });
-                if (has) { var p = puanParcaGrup(grup.grup); bulunan.push({ lig: lig, tier: p.tier, sub: p.sub, grup: grup, hl: hlSet }); }
+                if (has) { var p = puanParcaGrup(grup.grup, lig.etiket); bulunan.push({ lig: lig, tier: p.tier, sub: p.sub, grup: grup, hl: hlSet }); }
             });
         });
         var ph = '<div class="tp-sec-lbl">📊 Puan Durumu</div>';
         if (bulunan.length) {
+            bulunan.sort(yeniSezonOnce);
             bulunan.forEach(function (b) {
                 var bread = '<div class="puan-bread"><span class="pb-lig">' + puanEsc(b.lig.etiket) + '</span>' +
                     (b.tier ? '<span class="pb-sep">›</span>' + puanEsc(b.tier) : '') +
-                    (b.sub ? '<span class="pb-sep">›</span>' + puanEsc(b.sub) : '') + '</div>';
+                    (b.sub ? '<span class="pb-sep">›</span>' + puanEsc(b.sub) : '') + puanEskiEtiket(b.lig) + '</div>';
                 ph += '<div class="tp-sec"><div class="puan-grup-kart">' + bread + puanTabloHTML(b.grup, { highlightSet: b.hl }) + '</div></div>';
             });
         } else {
-            ph += '<div class="tp-sec"><div class="tp-bos">Bu takım puan durumu verisinde yok (yalnızca U10–U12 mevcut).</div></div>';
+            ph += '<div class="tp-sec"><div class="tp-bos">Bu takım yayımlanan puan tablolarında yok.</div></div>';
         }
         puanEl.innerHTML = ph;
 
@@ -1287,8 +1063,6 @@
         .catch(function (e) {
             console.error('standings.json yuklenemedi:', e);
             haberVer('tablolar', { hata: true });
-            var ps = document.getElementById('puanSecilmedi'); if (ps) ps.style.display = 'none';
-            var py = document.getElementById('puanYok'); if (py) py.style.display = 'block';
         }); }
     yukleTablolar();
 
@@ -1300,8 +1074,6 @@
             RESULTS = Array.isArray(d) ? d : [];
             _FORM = null;
             haberVer('sonuclar');
-            // Puan durumu zaten cizildiyse formu gostermek icin mevcut ligi yeniden ciz
-            if (secilenLigId != null && typeof selectLig === 'function') { try { selectLig(secilenLigId); } catch (e) {} }
             // Takim profili aciksa form bilgisini guncelle
             if (_acikTakimAdi) { try { showTakimProfil(_acikTakimAdi); } catch (e) {} }
         })

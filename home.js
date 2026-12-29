@@ -4,9 +4,6 @@
 (function () {
     'use strict';
 
-    // Lig numarası -> sezon. Yeni sezonun numaraları standings_leagues.json'a eklenince buraya da ekle;
-    // bilinmeyen numarada sezon yerine tablonun güncelleme tarihi yazılır.
-    var SEZON = { 21409: '2025-26', 21410: '2025-26', 21411: '2025-26', 21412: '2025-26', 21413: '2025-26', 21414: '2025-26' };
     var EN_AZ_MAC = 5;
     var AY = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
 
@@ -235,13 +232,15 @@
     // ---------- ligin zirvesi ----------
     function ligBul() { return STANDINGS.ligler.filter(function (l) { return l.leagueId === durum.lig; })[0]; }
     function ligTakimlari() {
-        var out = [];
+        var out = [], enCok = {}; // takım hem ilk grupta hem final/klasmanda olabilir: çok maçlı kaydı kalsın
         ligBul().gruplar.forEach(function (g) {
-            if (/F[İI]NAL/.test(g.grup)) return; // final etabı aynı takımları tekrarlar
-            var p = puanParcaGrup(g.grup);
+            var p = puanParcaGrup(g.grup, ligBul().etiket);
             g.takimlar.forEach(function (t) {
                 if (t.o < EN_AZ_MAC || !t.y || !t.a) return;
-                out.push({ ad: t.takim, logo: t.logo, grup: (p.tier + ' ' + p.sub).trim(), o: t.o, g: t.g, m: t.m, at: t.a / t.o, ye: t.y / t.o });
+                var k = p.tier + '|' + normalizeText(t.takim);
+                if (enCok[k] && enCok[k].o >= t.o) return;
+                if (enCok[k]) out.splice(out.indexOf(enCok[k]), 1);
+                out.push(enCok[k] = { ad: t.takim, logo: t.logo, grup: (p.tier + ' ' + p.sub).trim(), o: t.o, g: t.g, m: t.m, at: t.a / t.o, ye: t.y / t.o });
             });
         });
         return out;
@@ -264,14 +263,16 @@
             return;
         }
         document.querySelector('.hm-harita').hidden = false;
-        if (!ligBul()) durum.lig = (ligler.filter(function (l) { return l.etiket === 'U12 Erkekler'; })[0] || ligler[0]).leagueId;
+        if (!ligBul()) durum.lig = (ligler.filter(function (l) { return l.etiket === 'U18 Erkekler'; })[0] || ligler[0]).leagueId;
         $('hmLigler').innerHTML = ligler.map(function (l) {
             return '<button type="button" data-lig="' + l.leagueId + '" aria-pressed="' + (l.leagueId === durum.lig) + '">' + esc(l.etiket) + '</button>';
         }).join('');
+        var secili = $('hmLigler').querySelector('[aria-pressed="true"]'); // telefonda şerit yana kayar, seçili lig görünsün
+        $('hmLigler').scrollLeft = secili.offsetLeft - ($('hmLigler').clientWidth - secili.offsetWidth) / 2;
         $('hmMetrik').innerHTML = Object.keys(METRIK).map(function (k) {
             return '<button type="button" data-metrik="' + k + '" aria-pressed="' + (k === durum.metrik) + '">' + METRIK[k].ad + '</button>';
         }).join('');
-        var sezon = SEZON[durum.lig];
+        var sezon = sezonKisa(ligBul().sezon);
         $('hmZirveAlt').textContent = (sezon ? sezon + ' sezonu. ' : 'Güncelleme: ' + kisaTarih(STANDINGS.guncelleme) + '. ') +
             METRIK[durum.metrik].aciklama + '. En az ' + EN_AZ_MAC + ' maç yapan takımlar.';
 
@@ -286,7 +287,7 @@
             var v = k.deger(t);
             return '<li' + (i ? '' : ' class="bir"') + '><button type="button" data-takim="' + esc(t.ad) + '" data-nokta="' + i + '">' +
                 '<span class="hm-sira">' + (i + 1) + '</span>' +
-                (t.logo ? '<img class="hm-logo" src="' + esc(t.logo) + '" width="40" height="40" alt="" loading="lazy" decoding="async">' : '<span class="hm-logo hm-logo-harf" aria-hidden="true">' + esc(t.ad.charAt(0)) + '</span>') +
+                logo(t.ad) +
                 '<span class="hm-lider-ad"><b>' + esc(t.ad) + '</b><small>' + esc(t.grup) + ', ' + t.g + 'G ' + t.m + 'M</small>' +
                 '<span class="hm-cubuk"><i style="width:' + Math.max(2, Math.abs(v) / enBuyuk * 100).toFixed(1) + '%"></i></span></span>' +
                 '<span class="hm-deger">' + k.yaz(v) + '<small>' + (i ? '' : k.birim) + '</small></span></button></li>';

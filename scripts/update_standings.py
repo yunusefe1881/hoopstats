@@ -153,12 +153,13 @@ def main():
         sys.exit(1)
 
     ligler = sorted(ligler, key=lambda l: l.get("sira", 9999))
-    # API hatasinda ligin son bilinen tablosu korunur (dosya bos listeyle ezilmez).
+    # API hatasinda veya yeni sezonun tablosu henuz bosken ligin son bilinen tablosu korunur
+    # (dosya bos listeyle ezilmez). Her lig kendi sezonunu ve guncelleme tarihini tasir.
     eski = {}
     if OUT_PATH.exists():
         try:
             onceki = json.loads(OUT_PATH.read_text(encoding="utf-8"))
-            eski = {l["leagueId"]: l for l in onceki.get("ligler") or []}
+            eski = {l["etiket"]: l for l in onceki.get("ligler") or []}
         except (ValueError, KeyError, TypeError, AttributeError) as e:
             print(f"  ! eski standings.json okunamadi ({e})", file=sys.stderr)
     out = []
@@ -171,15 +172,20 @@ def main():
         except Exception as e:  # noqa: BLE001
             print(f"  ! {etiket} ({lid}): cekilemedi ({e})", file=sys.stderr)
             hatali += 1
-            if lid in eski:
-                out.append(eski[lid])
+            if etiket in eski:
+                out.append(eski[etiket])
             continue
         if not gruplar:
-            print(f"  - {etiket} ({lid}): puan durumu yok/bos, atlaniyor")
+            print(f"  - {etiket} ({lid}): puan durumu yok/bos, eski tablo korunuyor")
+            if etiket in eski:
+                out.append(eski[etiket])
             continue
         toplam = sum(len(g["takimlar"]) for g in gruplar)
         print(f"  - {etiket} ({lid}): {len(gruplar)} grup, {toplam} takim")
-        out.append({"leagueId": lid, "etiket": etiket, "gruplar": gruplar})
+        out.append({
+            "leagueId": lid, "etiket": etiket, "sezon": lig.get("sezon", ""),
+            "guncelleme": date.today().isoformat(), "gruplar": gruplar,
+        })
 
     if hatali == len(ligler):
         print("HATA: hicbir lig cekilemedi; eski standings.json korunuyor.", file=sys.stderr)

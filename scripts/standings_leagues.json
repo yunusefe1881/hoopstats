@@ -3,15 +3,21 @@
     "Puan durumu cekilecek TBF ligleri. Her giris bir TBF 'leagueId' (lig sayfasi URL'sindeki numara:",
     "tbf.org.tr/ligler/{leagueId}/puan-durumu). Tek leagueId, o ligin TUM gruplarini (A/B/C ligleri,",
     "ASYA/AVRUPA gruplari dahil) dondurur. update_standings.py bu listeyi okuyup data/standings.json uretir.",
-    "Asagidakiler 2025-2026 Istanbul kucukler ligleridir; ID'ler tbf.org.tr/istanbul mac akisindan alindi.",
-    "Yeni sezonda ID'ler degisirse tbf.org.tr/istanbul sayfasindan guncel /ligler/{ID} numaralarini al."
+    "Asagidakiler 2026-2027 Istanbul altyapi ligleridir (U10-U18); ID'ler tbf.org.tr lig sayfalarindan alindi.",
+    "Yeni sezonda ID'ler degisir (sezon alanini da guncelle): tbf.org.tr/istanbul sayfasindan guncel /ligler/{ID} numaralarini al."
   ],
   "ligler": [
-    { "leagueId": 21409, "etiket": "U10 Erkekler", "sira": 1 },
-    { "leagueId": 21410, "etiket": "U10 Kızlar",   "sira": 2 },
-    { "leagueId": 21411, "etiket": "U11 Erkekler", "sira": 3 },
-    { "leagueId": 21412, "etiket": "U11 Kızlar",   "sira": 4 },
-    { "leagueId": 21413, "etiket": "U12 Erkekler", "sira": 5 },
-    { "leagueId": 21414, "etiket": "U12 Kızlar",   "sira": 6 }
+    { "leagueId": 22852, "etiket": "U10 Erkekler", "sezon": "2026-2027", "sira": 1 },
+    { "leagueId": 22853, "etiket": "U10 Kızlar", "sezon": "2026-2027", "sira": 2 },
+    { "leagueId": 22854, "etiket": "U11 Erkekler", "sezon": "2026-2027", "sira": 3 },
+    { "leagueId": 22855, "etiket": "U11 Kızlar", "sezon": "2026-2027", "sira": 4 },
+    { "leagueId": 22856, "etiket": "U12 Erkekler", "sezon": "2026-2027", "sira": 5 },
+    { "leagueId": 22857, "etiket": "U12 Kızlar", "sezon": "2026-2027", "sira": 6 },
+    { "leagueId": 22858, "etiket": "U14 Erkekler", "sezon": "2026-2027", "sira": 7 },
+    { "leagueId": 22859, "etiket": "U14 Kızlar", "sezon": "2026-2027", "sira": 8 },
+    { "leagueId": 22860, "etiket": "U16 Erkekler", "sezon": "2026-2027", "sira": 9 },
+    { "leagueId": 22861, "etiket": "U16 Kızlar", "sezon": "2026-2027", "sira": 10 },
+    { "leagueId": 22862, "etiket": "U18 Erkekler", "sezon": "2026-2027", "sira": 11 },
+    { "leagueId": 22863, "etiket": "U18 Kızlar", "sezon": "2026-2027", "sira": 12 }
   ]
 }

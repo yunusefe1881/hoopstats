@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,400..800&family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css?v=20261228d">
-    <link rel="stylesheet" href="home.css?v=20261228d">
+    <link rel="stylesheet" href="home.css?v=20261229b">
     <link rel="stylesheet" href="intro.css?v=20261228d">
     <noscript><style>#introSplash{display:none!important}html.intro-on{overflow:auto!important}</style></noscript>
 </head>
@@ -208,7 +208,7 @@
             <div class="hm-ic">
                 <div class="hm-bas">
                     <h2 id="hmZirveBas">Ligin zirvesi</h2>
-                    <p id="hmZirveAlt">U10, U11 ve U12 takımlarının maç başına ortalamaları.</p>
+                    <p id="hmZirveAlt">U10’dan U18’e takımların maç başına ortalamaları.</p>
                 </div>
                 <div class="hm-ligler" id="hmLigler" role="group" aria-label="Lig seç"></div>
                 <div class="hm-zirve-grid">
@@ -327,35 +327,38 @@
         </div>
     </section>
 
-    <!-- PUAN DURUMU -->
-    <section id="standings">
-        <h2>📊 Puan Durumu</h2>
-        <p id="puanGuncelleme" style="text-align:center;color:#a3c2c5;font-size:0.85rem;margin:-10px auto 24px;"></p>
-
-        <!-- TAKIM ARAMA -->
-        <div id="puanArama" style="max-width:680px;margin:0 auto 26px;position:relative;">
-            <span style="position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:1.1rem;opacity:0.5;pointer-events:none;">🔍</span>
-            <input id="puanAramaInput" type="text" autocomplete="off" enterkeyhint="search"
-                placeholder="Takımını ara… (örn: Efes, Fenerbahçe)" class="puan-arama">
-            <button id="puanAramaSil" type="button" class="puan-arama-sil" aria-label="Aramayı temizle">✕</button>
-        </div>
-
-        <!-- ARAMA SONUÇLARI (tam genişlik) -->
-        <div id="puanAramaSonuc" style="display:none;max-width:980px;margin:0 auto;"></div>
-
-        <!-- GÖZATMA: lig seçici + akordeon -->
-        <div id="puanGozat">
-            <!-- LİG SEÇİCİ (yaş / cinsiyet) -->
-            <div id="puanLigSecici" style="display:flex;flex-wrap:wrap;gap:9px;justify-content:center;max-width:980px;margin:0 auto 18px;"></div>
-            <!-- AKORDEON (tier başlıkları + grup kartları) -->
-            <div id="puanAkordeon" style="max-width:980px;margin:0 auto;"></div>
-        </div>
-
-        <p id="puanYok" style="text-align:center;color:#a3c2c5;display:none;padding:40px;">Puan durumu şu an yüklenemedi. Lütfen daha sonra tekrar deneyin.</p>
-        <div id="puanSecilmedi" style="text-align:center;color:#a3c2c5;padding:60px 20px;">
-            <div style="font-size:2.5rem;margin-bottom:16px;">📊</div>
-            <div style="font-size:1.05rem;font-weight:700;color:#a3c2c5;margin-bottom:8px;">Puan durumunu görmek için bir lig seçin</div>
-            <div style="font-size:0.85rem;">Yukarıdaki lig düğmelerinden birini seçin</div>
+    <!-- PUAN DURUMU · davranış: puan.js, görünüm: home.css -->
+    <section id="standings" class="hm">
+        <div class="hm-ic">
+            <div class="pd-ust">
+                <h2>Puan durumu</h2>
+                <p id="pdAlt">U10’dan U18’e İstanbul altyapı ligleri.</p>
+            </div>
+            <div class="tk-suz">
+                <div class="pd-ara-kutu">
+                    <label class="tk-ara"><svg class="ik" aria-hidden="true"><use href="#ik-ara"/></svg><input id="pdAra" type="search" placeholder="Takımını bul" aria-label="Takımını bul" autocomplete="off" spellcheck="false"></label>
+                    <div class="pd-sonuc" id="pdSonuc" hidden></div>
+                </div>
+                <div class="tk-grup" role="group" aria-label="Yaş grubu"><button type="button" data-pd-yas="U10" aria-pressed="false">U10</button><button type="button" data-pd-yas="U11" aria-pressed="false">U11</button><button type="button" data-pd-yas="U12" aria-pressed="false">U12</button><button type="button" data-pd-yas="U14" aria-pressed="false">U14</button><button type="button" data-pd-yas="U16" aria-pressed="false">U16</button><button type="button" data-pd-yas="U18" aria-pressed="false">U18</button></div>
+                <div class="tk-grup" role="group" aria-label="Cinsiyet"><button type="button" data-pd-cins="Erkekler" aria-pressed="false">Erkek</button><button type="button" data-pd-cins="Kızlar" aria-pressed="false">Kız</button></div>
+            </div>
+            <div class="pd-fav" id="pdFav" hidden><h3>Takımların</h3><div id="pdFavListe"></div></div>
+            <p class="pd-uyari" id="pdUyari" hidden></p>
+            <div id="pdBos"><div class="hm-isk hm-isk-uzun"></div></div>
+            <div class="pd-govde" id="pdGovde" hidden>
+                <div class="pd-yan" role="group" aria-label="Grup seç">
+                    <div class="pd-sekme" id="pdSekme"></div>
+                    <div id="pdHarita"></div>
+                </div>
+                <div>
+                    <div class="pd-bas">
+                        <div><h3 id="pdBaslik" aria-live="polite"></h3><p id="pdBilgi"></p></div>
+                        <div><button type="button" class="hm-ok" id="pdOnceki"><svg class="ik" aria-hidden="true"><use href="#ik-sol"/></svg></button><button type="button" class="hm-ok" id="pdSonraki"><svg class="ik" aria-hidden="true"><use href="#ik-sag"/></svg></button></div>
+                    </div>
+                    <table class="pd-tablo" id="pdTablo"></table>
+                    <div class="pd-maclar" id="pdMaclar" hidden><h3>Grubun yaklaşan maçları</h3><ul id="pdMacListe"></ul></div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -1358,8 +1361,9 @@
     </dialog>
     <dialog class="hm hm-dlg hm-mac-dlg" id="hmMacDlg" aria-labelledby="hmMacDlgBas"><div id="hmMacDlgIc"></div></dialog>
 
-    <script src="app.js?v=20261228d"></script>
-    <script src="home.js?v=20261228d"></script>
+    <script src="app.js?v=20261229b"></script>
+    <script src="home.js?v=20261229b"></script>
+    <script src="puan.js?v=20261229b"></script>
     <script src="takimlar.js?v=20261228d"></script>
     <script src="intro.js?v=20261228d"></script>
 </body>
